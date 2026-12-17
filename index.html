@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daily AI News</title>
+<meta name="description" content="Le notizie sull'intelligenza artificiale che contano, raccolte ogni giorno da fonti selezionate.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23b8532e'/%3E%3Crect x='6' y='12' width='20' height='15' rx='2' fill='%23fff'/%3E%3Crect x='6' y='5' width='20' height='5' rx='2' fill='%23111'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA: un calendario a fogli, un giorno di notizie per volta.
+   COLORE: arancio scuro #b8532e in testata, nero, grigio caldo. CARATTERE: Hanken Grotesk.
+   LAYOUT: testata a tutta larghezza con la data, feed con l'impatto nella colonna a sinistra. */
+:root{color-scheme:light dark;--acc:#b8532e;--bg:light-dark(#fff,#191817);--ink:light-dark(#141312,#f3f0ec);--mute:light-dark(#615c57,#aaa39c);--red:light-dark(#b8532e,#ec8a63);--warn:light-dark(#ad1238,#ff8c9f);--slate:light-dark(#a34523,#ec8a63);--panel:light-dark(#f1eeea,#282624);--rule:light-dark(#d6d0c9,#403c38);--hi:light-dark(#fcf1ea,#2a1f19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:"Hanken Grotesk",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.btn{min-height:40px;padding:6px 14px;border:1px solid var(--rule);background:var(--bg);border-radius:6px;cursor:pointer}
+.btn:focus-visible,.chip:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.small{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.mast{background:var(--acc);color:#fff;overflow:hidden}
+.mast .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;padding-top:clamp(28px,5vw,56px);padding-bottom:22px}
+.mast h1{font-size:clamp(36px,7vw,72px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.today{background:#111;color:#fff;width:clamp(96px,17vw,168px);text-align:center;border-radius:4px;overflow:hidden;font-weight:600}
+.today span{display:block;font-size:clamp(13px,1.8vw,16px);padding:6px 4px}
+.today b{display:block;background:#fff;color:#111;margin:0 4px;font-size:clamp(56px,11vw,112px);line-height:1.05;font-weight:700;letter-spacing:-.05em}
+header{border-bottom:1px solid var(--ink);padding:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:15px}
+nav button{background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule)}
+nav button[aria-expanded=true]{text-decoration-color:var(--red);font-weight:600}
+nav .count{margin-left:auto}
+.drawer{display:none;background:var(--panel);padding:20px;margin-top:14px;border-radius:4px}
+.drawer.open{display:block}
+.drawer h2{font-size:24px;margin-bottom:10px}
+.set{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}
+.set input{width:20px;height:20px;accent-color:var(--red)}
+</style>
+<style>
+.sub{font-size:18px;margin:22px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+</style>
+<style>
+.filters{margin-top:6px}
+.filters>summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+.filters>summary::after{content:"Mostra";font-weight:400;color:var(--slate)}.filters[open]>summary::after{content:"Nascondi"}
+.fg{padding:10px 0;border-top:1px solid var(--rule)}
+.fg h3{font:600 13px "Hanken Grotesk",system-ui,sans-serif;color:var(--mute);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:5px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.chip .n{opacity:.65;margin-left:4px;font-size:12px}
+.topics{padding:14px 0 4px;border-top:1px solid var(--rule)}.topics h2{font-size:17px;font-weight:600;margin-bottom:10px}
+@media(max-width:640px){.topics .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 8px}.topics .chip{flex:none}}
+.topics .chip{min-height:40px}
+.srcs{max-height:150px;overflow:auto}
+.search{display:flex;gap:8px;margin:16px 0 8px}
+.search input{flex:1;min-height:46px;padding:8px 14px;border:1px solid var(--ink);border-radius:6px;font-size:16px;background:var(--bg)}
+.bar{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.bar button{background:none;border:0;color:var(--slate);text-decoration:underline;cursor:pointer;padding:0}
+</style>
+<style>
+.breaking{color-scheme:dark;--bg:#111;--ink:#fff;--mute:#bdbdb6;--slate:#ec8a63;--red:#ec8a63;--panel:#2a2a28;--rule:#4a4a46;background:#111;color:#fff;margin:22px 0;border:1px solid var(--rule);border-radius:4px;padding:18px 20px 8px}
+.breaking .lab{background:var(--acc);color:#fff;font-weight:700;font-size:14px;padding:3px 10px;border-radius:3px}
+.breaking .item{border:0}.breaking .item h3{font-size:clamp(23px,3.4vw,32px)}
+.breaking h2{font-size:clamp(22px,3.4vw,30px);margin:6px 0}
+.day{margin-top:44px}
+.day>h2{display:flex;align-items:baseline;gap:12px;font-size:17px;font-weight:500;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.day>h2 b{font-size:52px;line-height:.9;font-weight:700;letter-spacing:-.04em}
+.item{position:relative;padding:20px 0 20px 116px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+.item.new{background:var(--hi)}
+.item h3{font-size:22px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.item h3 a{text-decoration:none}.item h3 a:hover{text-decoration:underline}
+.meta{grid-column:1/-1;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.rail{position:absolute;left:8px;top:24px;font-size:13px;color:var(--mute)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:30px;margin-bottom:5px}
+.bars i{width:9px;background:var(--rule)}.bars i.on{background:var(--ink)}
+.bars i:nth-child(1){height:8px}.bars i:nth-child(2){height:13px}.bars i:nth-child(3){height:18px}.bars i:nth-child(4){height:24px}.bars i:nth-child(5){height:30px}
+@media(max-width:640px){.item{padding-left:0}.item.new{margin-inline:-10px;padding-inline:10px}.rail{position:static;grid-column:1/-1;display:flex;align-items:flex-end;gap:8px}.bars{margin:0;height:20px}.bars i{width:7px;transform-origin:bottom;max-height:100%}.bars i:nth-child(1){height:5px}.bars i:nth-child(2){height:9px}.bars i:nth-child(3){height:12px}.bars i:nth-child(4){height:16px}.bars i:nth-child(5){height:20px}.rail{line-height:1}.day>h2{font-size:16px}}
+.j-interessante{background:var(--acc);color:#fff;font-weight:600;padding:0 7px;border-radius:3px}.j-meh,.j-filtrata{opacity:.8}
+.sum{grid-column:1/-1;margin:4px 0 0;max-width:68ch}
+.star{background:none;border:0;font-size:22px;cursor:pointer;color:var(--mute);width:44px;height:44px;line-height:1}
+.star[aria-pressed=true]{color:var(--ink)}
+.more{display:block;margin:10px auto;background:none;border:0;color:var(--slate);cursor:pointer;font-size:15px;padding:10px}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.act{min-height:40px;padding:5px 14px;font-size:14px;font-weight:500;border:1px solid var(--slate);color:var(--slate);background:var(--bg);border-radius:6px;cursor:pointer}
+.act[aria-expanded=true]{background:var(--slate);color:var(--bg)}
+.act:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.act.lnkp{display:inline-flex;align-items:center;text-decoration:none;border-color:var(--rule);color:var(--ink)}
+.px-slot{grid-column:1/-1}
+.px-box{background:var(--panel);color:var(--ink);border-radius:6px;padding:14px 16px;margin-top:10px}
+.px-box h4{font:600 16px "Hanken Grotesk",system-ui,sans-serif;margin:0 0 8px}
+.px-txt{max-width:68ch;overflow-wrap:anywhere}.px-txt p,.px-txt ul{margin:0 0 10px}.px-txt ul{padding-left:20px}.px-txt h5{font:600 15px "Hanken Grotesk",system-ui,sans-serif;margin:14px 0 4px}
+.px-note{font-size:13px;color:var(--mute);margin:6px 0 0;overflow-wrap:anywhere}
+.empty{padding:50px 0;text-align:center;color:var(--mute)}
+footer p{margin:0 0 10px;max-width:75ch}footer b{color:var(--ink)}
+footer{margin:40px 0;padding-top:12px;border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="mast"><div class="wrap">
+  <h1 id="siteName">Daily AI News</h1>
+  <div class="today" id="today" hidden><span id="tW"></span><b id="tD"></b><span id="tM"></span></div>
+</div></div>
+<div class="wrap">
+<header>
+  <nav>
+    <button data-d="how" aria-expanded="false">Come funziona</button>
+    <button data-d="settings" aria-expanded="false">Impostazioni</button>
+    <span class="count small" id="totCount"></span>
+  </nav>
+  <section class="drawer" id="d-how">
+    <h2>Come funziona</h2>
+    <div id="howText"></div>
+    <p class="small">Le notizie arrivano dai siti di laboratori, istituti di ricerca, testate e autori del settore. Un'intelligenza artificiale scrive il riassunto, stima categoria e impatto (1–5) e assegna il giudizio: Da leggere, Utile, Secondaria, oppure Esclusa, per contenuti promozionali, poco verificabili o senza novità. Di norma nessuno rivede i testi prima della pubblicazione.</p>
+  </section>
+  <section class="drawer" id="d-settings">
+    <h2>Impostazioni</h2>
+    <label class="set"><input type="checkbox" id="sDark"> Tema scuro</label>
+    <label class="set"><input type="checkbox" id="sNewTab" checked> Apri le notizie in una nuova scheda</label>
+    <label class="set"><input type="checkbox" id="sRemember" checked> Ricorda i filtri</label>
+    <label class="set"><input type="checkbox" id="sNew" checked> Evidenzia le notizie arrivate dall'ultima visita</label>
+    <p class="small">Le impostazioni restano solo in questo browser.</p>
+  </section>
+</header>
+</div>
+<div class="wrap">
+<details class="filters" id="filters">
+  <summary>Filtri</summary>
+  <div class="fg"><h3>Viste pronte</h3><div class="chips" id="presets"></div></div>
+  <div class="fg"><label class="row"><input type="checkbox" id="onlyFav" style="width:20px;height:20px;accent-color:var(--red)"> Solo i miei preferiti <span class="small" id="favN"></span></label></div>
+  <div class="fg"><h3>Giudizio</h3><div class="chips" id="fJudg"></div></div>
+  <div class="fg"><h3>Impatto</h3><div class="chips" id="fImpact"></div></div>
+  <div class="fg"><h3>Periodo</h3><div class="chips" id="fPeriod"></div></div>
+  <div class="fg"><h3>Fonte</h3><div class="chips srcs" id="fSrcs"></div></div>
+</details>
+<section class="topics" aria-labelledby="topT"><h2 id="topT">Argomenti</h2><div class="chips" id="fCats"></div></section>
+<div class="search"><input id="q" type="search" placeholder="Cerca in tutto l'archivio (premi / )" aria-label="Cerca"></div>
+<div class="bar"><span id="shown"></span><span id="upd"></span><button id="resetF">torna ai filtri iniziali</button></div>
+</div>
+<main class="wrap">
+  <div id="breaking"></div>
+  <div id="feed"><p class="empty" id="loading">Caricamento delle notizie…</p></div>
+  <footer><p><b>Avvertenza.</b> Questa pagina si aggiorna in automatico. Un'intelligenza artificiale sceglie le notizie, traduce i titoli, scrive riassunti e sintesi e assegna impatto e giudizio. Di norma nessuno rivede i testi prima della pubblicazione: possono contenere errori, omissioni o informazioni superate. Prima di fare affidamento su una notizia, leggi l'articolo originale collegato.</p>
+  <p>I contenuti hanno solo scopo informativo e non sono una consulenza legale, finanziaria o professionale. Articoli, titoli originali e marchi appartengono ai rispettivi proprietari.</p>
+  <p>L'idea nasce dall'<a href="https://enkk.me/aio/" target="_blank" rel="noopener">Osservatorio AI di Enkk</a>, che ha ispirato questa pagina. Questo è un progetto personale e indipendente, non collegato a lui.</p></footer>
+</main>
+<script>
+{
+const JUD={interessante:"Da leggere",ok:"Utile",meh:"Secondaria",filtrata:"Esclusa"};
+const DEF_CATS=["Modelli","Paper","Strumenti","Business","Sicurezza","Policy","Società","Lavoro","Ricerca","Opinioni","Altro"];
+const PRESETS=[
+ {id:"sel",n:"Selezione",f:{jud:["interessante","ok"],imp:[3,4,5]}},
+ {id:"week",n:"Il meglio della settimana",f:{per:"7",jud:["interessante","ok"],imp:[4,5]}},
+ {id:"nerd",n:"Tecnica e ricerca",f:{cat:["Paper","Ricerca","Strumenti","Modelli"],jud:["interessante","ok"]}},
+ {id:"ind",n:"Mercato e regole",f:{cat:["Business","Policy","Lavoro","Sicurezza"],jud:["interessante","ok"]}},
+ {id:"llm",n:"Più rilevanti per l'AI",f:{imp:[3,4,5]}},
+ {id:"all",n:"Tutto",f:{}}];
+const $=s=>document.getElementById(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https:\/\//i.test(u||"")?u:"#";
+const ls={get(k,d){try{const v=localStorage.getItem("oss."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("oss."+k,JSON.stringify(v))}catch(e){}}};
+const pd=s=>{const[y,m,d]=String(s).split("-").map(Number);return new Date(y,(m||1)-1,d||1)};
+const today=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
+const fmtDay=s=>pd(s).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const monthKey=s=>String(s).slice(0,7);
+const monthName=k=>pd(k+"-01").toLocaleDateString("it-IT",{month:"long",year:"numeric"});
+
+let fonti=[],news=[],cfg={},sintesi=new Map(),errore="";
+const prevVisit=ls.get("lastVisit",0);
+const st={dark:ls.get("dark",null),newTab:ls.get("newTab",true),remember:ls.get("remember",true),hlNew:ls.get("hlNew",true)};
+const blank=()=>({preset:"sel",jud:[],imp:[],cat:[],per:"all",src:[],fav:false,q:""});
+let F=st.remember?Object.assign(blank(),ls.get("filters",{})):blank();
+if(!st.remember||!ls.get("filters",null))applyPreset("sel",false);else if(PRESETS.some(x=>x.id===F.preset))applyPreset(F.preset,false);
+let favs=new Set(ls.get("favs",[]));
+const openDays=new Set();
+
+/* impostazioni */
+function applyTheme(){if(st.dark===null)return;document.documentElement.dataset.theme=st.dark?"dark":"light"}
+applyTheme();
+$("sDark").checked=st.dark===true||(st.dark===null&&matchMedia("(prefers-color-scheme:dark)").matches);
+$("sNewTab").checked=st.newTab;$("sRemember").checked=st.remember;$("sNew").checked=st.hlNew;
+const bind=(id,key,after)=>$(id).addEventListener("change",e=>{st[key]=e.target.checked;ls.set(key,st[key]);after&&after();render()});
+bind("sDark","dark",applyTheme);bind("sNewTab","newTab");bind("sNew","hlNew");
+bind("sRemember","remember",()=>{if(!st.remember)ls.set("filters",null);else saveF()});
+document.querySelectorAll("nav button[data-d]").forEach(b=>b.addEventListener("click",()=>{const d=$("d-"+b.dataset.d),o=!d.classList.contains("open");closeDrawers();if(o){d.classList.add("open");b.setAttribute("aria-expanded","true")}}));
+function closeDrawers(){document.querySelectorAll(".drawer").forEach(d=>d.classList.remove("open"));document.querySelectorAll("nav button[data-d]").forEach(b=>b.setAttribute("aria-expanded","false"))}
+
+/* filtri */
+function applyPreset(id,r=true){const p=PRESETS.find(x=>x.id===id);const b=blank();Object.assign(b,JSON.parse(JSON.stringify(p.f)),{preset:id,q:F?F.q:"",fav:F?F.fav:false});if(!p.f.cat&&F&&!(PRESETS.find(x=>x.id===F.preset)||{f:{}}).f.cat)b.cat=F.cat||[];F=b;if(r){saveF();render()}}
+function saveF(){if(st.remember)ls.set("filters",F)}
+function toggle(arr,v){const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1);F.preset="custom";saveF();render()}
+function inPeriod(n,per){if(per==="all")return true;if(per==="7")return(today()-pd(n.date))/864e5<7;return monthKey(n.date)===per}
+function match(n,skip){
+  if(F.q&&skip===undefined){const q=F.q.toLowerCase();return (n.title+" "+n.summary+" "+n.source).toLowerCase().includes(q)}
+  if(skip!=="jud"&&F.jud.length&&!F.jud.includes(n.judgment))return false;
+  if(skip!=="imp"&&F.imp.length&&!F.imp.includes(+n.impact))return false;
+  if(skip!=="cat"&&F.cat.length&&!F.cat.includes(n.category))return false;
+  if(skip!=="src"&&F.src.length&&!F.src.includes(n.source))return false;
+  if(!inPeriod(n,F.per))return false;
+  if(F.fav&&!favs.has(n.id))return false;
+  return true}
+const cnt=(key,val)=>news.filter(n=>match(n,key)&&(key==="imp"?+n.impact===val:n[{jud:"judgment",cat:"category",src:"source"}[key]]===val)).length;
+const chip=(label,on,data,n)=>`<button class="chip" aria-pressed="${on}" ${data}>${esc(label)}${n!=null?`<span class="n">${n}</span>`:""}</button>`;
+
+function renderFilters(){
+  $("presets").innerHTML=PRESETS.map(p=>chip(p.n,F.preset===p.id,`data-p="${p.id}"`)).join("")+chip("Personalizzato",F.preset==="custom","data-p=custom");
+  $("fJudg").innerHTML=Object.keys(JUD).map(k=>chip(JUD[k],F.jud.includes(k),`data-t="jud" data-v="${k}"`,cnt("jud",k))).join("");
+  $("fImpact").innerHTML=[1,2,3,4,5].map(k=>chip(String(k),F.imp.includes(k),`data-t="imp" data-v="${k}"`,cnt("imp",k))).join("");
+  const cats=cfg.categories?.length?cfg.categories:DEF_CATS;
+  $("fCats").innerHTML=chip("Tutti",!F.cat.length,"data-all")+cats.map(k=>chip(k,F.cat.includes(k),`data-t="cat" data-v="${esc(k)}"`,cnt("cat",k))).join("");
+  const months=[...new Set(news.map(n=>monthKey(n.date)))].sort().reverse();
+  $("fPeriod").innerHTML=chip("Sempre",F.per==="all",'data-per="all"')+chip("Ultimi 7 giorni",F.per==="7",'data-per="7"')+months.map(m=>chip(monthName(m),F.per===m,`data-per="${esc(m)}"`)).join("");
+  const srcs=[...new Set(news.map(n=>n.source))].sort((a,b)=>a.localeCompare(b));
+  $("fSrcs").innerHTML=srcs.map(k=>chip(k,F.src.includes(k),`data-t="src" data-v="${esc(k)}"`,cnt("src",k))).join("");
+  $("onlyFav").checked=F.fav;$("favN").textContent=`(${favs.size})`;
+  if($("q").value!==F.q)$("q").value=F.q;
+}
+$("filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
+  if(b.dataset.p){if(b.dataset.p!=="custom")applyPreset(b.dataset.p);return}
+  if(b.dataset.per){F.per=b.dataset.per;F.preset="custom";saveF();render();return}
+  const t=b.dataset.t;toggle(F[t],t==="imp"?+b.dataset.v:b.dataset.v)});
+$("fCats").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const x=$("fCats").scrollLeft,v=b.dataset.v;
+  if((PRESETS.find(p=>p.id===F.preset)||{f:{}}).f.cat)F.preset="custom";
+  if(v==null)F.cat=[];else{const i=F.cat.indexOf(v);i<0?F.cat.push(v):F.cat.splice(i,1)}
+  saveF();render();$("fCats").scrollLeft=x;(v==null?$("fCats").firstElementChild:[...$("fCats").children].find(c=>c.dataset.v===v))?.focus({preventScroll:true})});
+$("onlyFav").addEventListener("change",e=>{F.fav=e.target.checked;saveF();render()});
+$("q").addEventListener("input",e=>{F.q=e.target.value.trim();saveF();render()});
+$("resetF").addEventListener("click",()=>{F=blank();applyPreset("sel")});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$("q").focus()}});
+
+/* feed */
+/* a parità di impatto: prima i laboratori, per ultimi i paper */
+const rank=n=>arxivId(n)?2:fonti.some(f=>f.name===n.source&&f.kind==="Laboratorio")?0:1;
+const arxivId=n=>(String(n&&n.url||"").match(/^https:\/\/(?:www\.)?arxiv\.org\/(?:abs|pdf|html)\/(\d{4}\.\d{4,5}(?:v\d+)?)/i)||[])[1]||"";
+function itemHTML(n,isBreaking){
+  const tgt=st.newTab?' target="_blank" rel="noopener"':"";
+  const isNew=st.hlNew&&prevVisit&&(n.addedAt||0)>prevVisit;
+  const rel=(n.related||[]).map(id=>news.find(x=>x.id===id)).filter(Boolean);
+  return `<article class="item${isNew&&!isBreaking?" new":""}" id="n-${esc(n.id)}">
+    <div class="rail" role="img" aria-label="Impatto ${+n.impact||0} su 5"><div class="bars">${[1,2,3,4,5].map(k=>`<i${k<=+n.impact?' class="on"':""}></i>`).join("")}</div>Impatto ${+n.impact||0}</div>
+    <h3><a href="${esc(safe(n.url))}"${tgt}>${esc(n.title)}</a></h3>
+    <button class="star" data-fav="${esc(n.id)}" aria-pressed="${favs.has(n.id)}" aria-label="Preferito">${favs.has(n.id)?"★":"☆"}</button>
+    <div class="meta"><span>${esc(n.category)}</span><span class="j-${esc(n.judgment)}">${esc(JUD[n.judgment]||"")}</span><span>${esc(n.source)}</span>${isNew?"<span>· nuova</span>":""}</div>
+    ${n.summary?`<p class="sum">${esc(n.summary)}</p>`:""}
+    ${rel.length?`<p class="sum small">Correlate: ${rel.map(r=>`<a href="#n-${esc(r.id)}">${esc(r.title)}</a>`).join(" · ")}</p>`:""}
+    ${sintesi.has(n.id)||arxivId(n)?`<div class="acts">${sintesi.has(n.id)?`<button class="act" data-px="${isBreaking?"b":"f"}:${esc(n.id)}" aria-expanded="false">Sintesi estesa</button>`:""}${arxivId(n)?`<a class="act lnkp" href="https://arxiv.org/html/${arxivId(n)}"${tgt}>Leggi il paper</a>`:""}</div>`:""}
+    <div class="px-slot" data-slot="${isBreaking?"b":"f"}:${esc(n.id)}"></div></article>`}
+function render(){draw();placePanels()}
+function draw(){
+  renderFilters();
+  const vis=news.filter(n=>match(n));
+  $("totCount").textContent=news.length?`${news.length} notizie in archivio`:"";
+  $("shown").textContent=F.q?`${vis.length} risultati in tutto l'archivio`:`mostrate ${vis.length} su ${news.length}`;
+  const last=news.reduce((m,n)=>Math.max(m,n.addedAt||0),0);
+  $("upd").textContent=last?"ultimo aggiornamento "+new Date(last).toLocaleString("it-IT",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+  const br=news.filter(n=>n.breaking);
+  $("breaking").innerHTML=br.map(n=>{const d=Math.round((today()-pd(n.date))/864e5);return `<section class="breaking"><span class="lab">Breaking ${d>0?`(da ${d} giorn${d===1?"o":"i"})`:"(oggi)"}</span>${itemHTML(n,true)}</section>`}).join("");
+  if(!news.length){$("feed").innerHTML=`<p class="empty">${esc(errore||"Ancora nessuna notizia.")}</p>`;return}
+  if(!vis.length){$("feed").innerHTML=`<p class="empty">Nessuna notizia con questi filtri.</p>`;return}
+  const by={};vis.forEach(n=>(by[n.date]=by[n.date]||[]).push(n));
+  $("feed").innerHTML=Object.keys(by).sort().reverse().map(d=>{
+    const list=by[d].sort((a,b)=>(b.impact-a.impact)||(rank(a)-rank(b))||((b.addedAt||0)-(a.addedAt||0)));
+    const lim=openDays.has(d)||F.q?list.length:10,rest=list.length-lim;
+    return `<section class="day"><h2><b>${pd(d).getDate()}</b>${esc(pd(d).toLocaleDateString("it-IT",{weekday:"long"}))}, ${esc(pd(d).toLocaleDateString("it-IT",{month:"long",year:"numeric"}))}</h2>${list.slice(0,lim).map(n=>itemHTML(n)).join("")}${rest>0?`<button class="more" data-day="${esc(d)}">…altre ${rest} notizie…</button>`:""}</section>`}).join("");
+}
+document.addEventListener("click",e=>{
+  const s=e.target.closest("[data-fav]");if(s){const id=s.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);ls.set("favs",[...favs]);render();return}
+  const m=e.target.closest("[data-day]");if(m){openDays.add(m.dataset.day);render()}
+});
+
+/* nome del sito */
+function renderCfg(){
+  $("siteName").textContent=cfg.siteName||"Daily AI News";document.title=cfg.siteName||"Daily AI News";
+  $("howText").innerHTML="<p>Questa pagina raccoglie ogni giorno, in automatico, le notizie sull'AI e le ordina per impatto, così non devi rincorrere ogni annuncio.</p>";
+}
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}};
+
+/* sintesi estesa: solo quelle già salvate */
+const panels=new Map();
+/* testo -> HTML: prima si fa l'escape, poi solo titoletti, elenchi e grassetti */
+function rich(t){const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");let out="",ul=false,par=[];
+  const fp=()=>{if(par.length)out+=`<p>${par.map(inl).join("<br>")}</p>`;par=[]},fu=()=>{if(ul)out+="</ul>";ul=false};
+  String(t||"").split("\n").forEach(l=>{l=l.trim();let m;if(!l){fp();fu()}
+    else if(m=l.match(/^#{1,4}\s+(.*)/)){fp();fu();out+=`<h5>${inl(m[1])}</h5>`}
+    else if(m=l.match(/^[-*•]\s+(.*)/)){fp();if(!ul){out+="<ul>";ul=true}out+=`<li>${inl(m[1])}</li>`}
+    else{fu();par.push(l)}});fp();fu();return out}
+const srcLinks=a=>{const l=(a||[]).filter(s=>/^https?:\/\//i.test(s.url||"")).slice(0,6);return l.length?`<p class="px-note">Fonti consultate: ${l.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||host(s.url))}</a>`).join(" · ")}</p>`:""};
+const ORIG={paper:"Scritta da un LLM a partire dal contenuto del paper, non solo dall'abstract.",articolo:"Scritta da un LLM a partire dall'articolo originale.",parziale:"Scritta da un LLM: l'articolo era leggibile solo in parte.",web:"Scritta da un LLM con una ricerca web. Può non aver letto l'articolo per intero.",riassunto:"Scritta da un LLM partendo solo dal riassunto breve, senza leggere l'articolo."};
+function panel(id){let p=panels.get(id);if(p)return p;
+  const x=sintesi.get(id),n=news.find(k=>k.id===id),el=document.createElement("div");el.className="px";
+  el.innerHTML=`<section class="px-box" aria-label="Sintesi estesa"><h4>Sintesi estesa</h4><div class="px-txt">${rich(x.text)}</div><p class="px-note">${esc(ORIG[x.origin]||ORIG.riassunto)}${n?` <a href="${esc(safe(n.url))}" target="_blank" rel="noopener">Apri l'originale</a>`:""}</p>${srcLinks(x.sources)}</section>`;
+  p={el,key:"",open:false};panels.set(id,p);return p}
+function placePanels(){panels.forEach(p=>{const s=p.open?document.querySelector(`[data-slot="${CSS.escape(p.key)}"]`):null;
+    if(s){if(p.el.parentNode!==s)s.appendChild(p.el)}else p.el.remove()});
+  document.querySelectorAll("[data-px]").forEach(b=>{const p=panels.get(b.dataset.px.slice(2));b.setAttribute("aria-expanded",String(!!p&&p.open&&p.key===b.dataset.px))})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-px]");if(!b)return;const key=b.dataset.px,p=panel(key.slice(2));
+  if(p.key!==key){p.key=key;p.open=true}else p.open=!p.open;placePanels()});
+
+/* foglio di calendario in testata */
+{const t=new Date(),f=o=>t.toLocaleDateString("it-IT",o);$("tW").textContent=f({weekday:"long"});$("tD").textContent=t.getDate();$("tM").textContent=f({month:"long"});$("today").hidden=false}
+
+/* avvio: i dati arrivano da notizie.json, nella stessa cartella */
+renderCfg();
+addEventListener("pagehide",()=>ls.set("lastVisit",Date.now()));
+setTimeout(()=>ls.set("lastVisit",Date.now()),60000);
+(async()=>{
+  try{const r=await fetch("notizie.json",{cache:"no-cache"});if(!r.ok)throw new Error(r.status);const d=await r.json();
+    cfg={siteName:d.siteName,categories:d.categories||[]};fonti=d.fonti||[];
+    sintesi=new Map((d.sintesi||[]).map(x=>[x.id,x]));
+    news=(d.news||[]).map(n=>arxivId(n)?Object.assign({},n,{category:"Paper"}):n);
+  }catch(e){errore="Non riesco a caricare le notizie. Ricarica la pagina tra qualche minuto."}
+  renderCfg();render();
+})();
+}
+</script>
+</body>
+</html>
