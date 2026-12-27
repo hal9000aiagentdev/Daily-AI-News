@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Super Sirio</title>
-<meta name="claude:search" content="Super Sirio, gioco arcade a piattaforme in italiano, in stile Super Mario, in pixel art. Si sceglie tra Sirio e Luca, si corre e si salta su compiti, zaini e libri volanti in tre livelli, fino al Preside Brontolone. Si gioca con la tastiera o con i pulsanti touch. Platform, videogioco, jump and run.">
+<meta name="claude:search" content="Super Sirio, gioco arcade a piattaforme in italiano, in stile Super Mario, in pixel art. Si sceglie tra Sirio e Luca, si corre e si salta su compiti, zaini e libri volanti in quattro livelli, dalla casa dove si risolvono esercizi di matematica colpendo il blocco giusto, fino al Preside Brontolone. Si gioca con la tastiera o con i pulsanti touch. Platform, videogioco, jump and run.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -73,7 +73,7 @@ dialog p{margin:0 0 16px}
 <body class="menu">
 <main id="app">
   <div id="hud" hidden>
-    <span>Punti <b id="hS">0</b></span><span>Biglie <b id="hC">0</b></span><span>Vite <b id="hL">5</b></span><span>Compiti tra <b id="hT">300</b></span>
+    <span>Punti <b id="hS">0</b></span><span>Biglie <b id="hC">0</b></span><span>Vite <b id="hL">5</b></span><span id="hQ" hidden></span><span><i id="hN" style="font-style:normal">Compiti tra</i> <b id="hT">300</b></span>
     <div><button id="bP">Pausa</button><button id="bM" aria-pressed="false">Audio sì</button></div>
   </div>
   <div id="stage"><canvas id="cv" width="800" height="448" role="img" aria-label="Schermo di gioco"></canvas><div id="voce" role="status" hidden></div></div>
@@ -195,6 +195,11 @@ function makeSprites(){
   S.skate=spr(56,18,p=>{p.l('#e0457b',5,4,3,11,7,45,7,52,3);p.r('#ffd23f',18,6,20,2);p.e('#ffffff',14,13,4);p.e('#ffffff',42,13,4);p.r(INK,13,12,2,2);p.r(INK,41,12,2,2)});
   S.scatola=spr(72,60,p=>{p.r('#8a4fd0',12,8,16,18);p.r('#d4f0a0',15,11,10,7);p.e('#e23a2e',40,15,11);p.p('#ffffff',40,8,45,13,42,19,36,19,34,12);p.l('#2f9e55',6,54,24,60,6);p.r('#d99a55',5,24,62,32);p.r('#b87638',5,24,12,32);p.r('#f0bd7c',5,24,62,4);p.t('#6b3a1e','GIOCHI',39,46,15)});
   S.camp=spr(40,40,p=>{p.r('#b87328',18,1,5,6);p.p('#ffc928',20,5,29,10,32,28,37,32,3,32,8,28,11,10);p.p('#e09a10',11,10,16,8,13,32,3,32,8,28);p.r('#fff1a8',23,11,3,13);p.e('#8a5410',20,34,4,3)});
+  S.lavagna=spr(148,76,p=>{p.r('#b87638',2,2,144,72);p.r('#e6a860',2,2,144,3);p.r('#24584a',8,8,132,58);p.r('#2f6d5c',8,8,132,4);p.r('#ffffff',18,66,14,3);p.r('#ffd23f',36,66,9,3)});
+  S.divano=spr(164,68,p=>{p.r('#7a3b2a',12,58,8,8);p.r('#7a3b2a',144,58,8,8);p.e('#c93f63',82,26,68,22);p.r('#c93f63',14,24,136,26);p.r('#e0557a',18,34,128,24);p.r('#f58aa6',18,34,128,4);p.r('#a82a4c',81,36,2,22);p.e('#e0557a',12,38,10,12);p.e('#e0557a',152,38,10,12);p.r('#e0557a',3,38,18,20);p.r('#e0557a',143,38,18,20);p.p('#ffd23f',34,14,56,10,60,32,38,34)});
+  S.letto=spr(164,68,p=>{p.r('#8a5a3a',2,10,9,56);p.r('#8a5a3a',153,28,9,38);p.r('#a8703f',2,48,160,12);p.r('#ffffff',11,34,142,16);p.e('#e4ecf7',28,30,16,8);p.r('#2f9be8',50,32,103,22);p.r('#8fd4ff',50,32,103,4);for(let i=0;i<4;i++)p.e('#ffd23f',64+i*24,45,4)});
+  S.tavolo=spr(132,70,p=>{p.r('#8a5a3a',12,14,8,54);p.r('#8a5a3a',112,14,8,54);p.r('#ffffff',2,4,128,8);for(let i=0;i<8;i++)p.p(i%2?'#e23a2e':'#ffffff',2+i*16,10,18+i*16,10,18+i*16,22,10+i*16,27,2+i*16,22)});
+  S.risp=spr(32,32,p=>{p.r(INK,0,0,32,32);p.r('#ffffff',2,2,28,28);p.r('#1c6fc2',2,2,28,3);p.r('#cfd8ea',2,27,28,3)},false);
   S.band=[0,1].map(u=>spr(34,56,p=>{p.r('#ffffff',4,2,4,52);u?p.p('#2f9e55',8,4,30,11,8,20):p.p('#9a93b8',8,30,24,36,8,44)}));
 }
 
@@ -202,12 +207,13 @@ function makeSprites(){
 const TH=[
   {top:'#58b947',tl:'#8edb5c',dirt:'#c9834a',dd:'#a8642f',brick:'#e0703f',bd:'#a8421f'},
   {top:'#d9573c',tl:'#f58560',dirt:'#5b4a8c',dd:'#463773',brick:'#8b7ac7',bd:'#54448f'},
-  {top:'#d99a55',tl:'#f5c583',dirt:'#7a3b2a',dd:'#5e2a1d',brick:'#b05a3a',bd:'#6e2f1c'}];
+  {top:'#d99a55',tl:'#f5c583',dirt:'#7a3b2a',dd:'#5e2a1d',brick:'#b05a3a',bd:'#6e2f1c'},
+  {top:'#c98a4b',tl:'#f0c084',dirt:'#94603e',dd:'#74462b',brick:'#f2a04e',bd:'#b5621f'}];
 let tiles=[],bgs=[];
 function makeTiles(){
   tiles=TH.map((t,n)=>{
     const o={};
-    const dirt=p=>{p.r(t.dirt,0,0,32,32);if(n==1){for(let y=0;y<32;y+=16){p.r(t.dd,0,y+14,32,2);p.r(t.dd,y?6:22,y,2,14)}}else if(n==2){p.r(t.dd,0,0,2,32);p.r(t.dd,16,0,2,32);p.r(t.dd,0,15,32,2)}else{p.e(t.dd,8,10,3,2);p.e(t.dd,23,22,4,2);p.e(t.dd,24,6,2,2)}};
+    const dirt=p=>{p.r(t.dirt,0,0,32,32);if(n==1){for(let y=0;y<32;y+=16){p.r(t.dd,0,y+14,32,2);p.r(t.dd,y?6:22,y,2,14)}}else if(n>=2){p.r(t.dd,0,0,2,32);p.r(t.dd,16,0,2,32);p.r(t.dd,0,15,32,2)}else{p.e(t.dd,8,10,3,2);p.e(t.dd,23,22,4,2);p.e(t.dd,24,6,2,2)}};
     o.f=spr(32,32,dirt,false);
     o.g=spr(32,32,p=>{dirt(p);p.r(t.top,0,0,32,11);if(n==1)for(let i=0;i<4;i++){p.e(t.top,4+i*8,11,4,5);p.r(t.dd,i*8,2,1,10)}else if(n==0)for(let i=0;i<4;i++)p.e(t.top,4+i*8,11,4,3+i%2*3);else p.r(t.dd,0,9,32,3);p.r(t.tl,0,2,32,3);p.r(INK,0,0,32,2)},false);
     o.B=spr(32,32,p=>{p.r(t.bd,0,0,32,32);for(const[x,y,w]of[[1,1,14],[17,1,14],[1,11,6],[9,11,14],[25,11,6],[1,21,14],[17,21,14]]){p.r(t.brick,x,y,w,8);p.r(t.tl,x,y,w,2)}},false);
@@ -247,13 +253,22 @@ function makeBg(){
         for(let x=40;x<800;x+=200){a.R('#5a2418',x,26,58,86);a.R('#ffb878',x+4,30,50,78);a.R('#ffdf9e',x+4,72,50,36);a.R('#5a2418',x+27,30,4,78);a.R('#5a2418',x+4,66,50,4);a.P('#d9a02e',[x-12,20,x+16,20,x-4,112,x-12,118]);a.P('#d9a02e',[x+70,20,x+42,20,x+62,112,x+70,118]);
           a.R('#d9a02e',x+108,36,42,52);a.R('#3d5a55',x+112,40,34,44);a.E('#f5b08a',x+129,58,8,9);a.P('#2d2a55',[x+114,84,x+129,68,x+144,84]);a.E('#c9c4d6',x+129,50,9,4)}
         a.R('#6b2433',0,150,800,74);a.R('#c9834a',0,148,800,4)})],
-      [.55,layer(a=>{for(let x=30;x<800;x+=160){a.R('#4a1c14',x,118,84,90);for(let j=0;j<3;j++){let u=x+4;a.R('#2e0f0c',x+4,122+j*28,76,24);while(u<x+74){const w=4+(r()*5|0),h=14+(r()*9|0);a.R(['#c0443a','#3f7fa6','#d9a02e','#5a9a6a','#e8d9c0'][r()*5|0],u,146+j*28-h,w,h);u+=w+1}}}})]]}];
+      [.55,layer(a=>{for(let x=30;x<800;x+=160){a.R('#4a1c14',x,118,84,90);for(let j=0;j<3;j++){let u=x+4;a.R('#2e0f0c',x+4,122+j*28,76,24);while(u<x+74){const w=4+(r()*5|0),h=14+(r()*9|0);a.R(['#c0443a','#3f7fa6','#d9a02e','#5a9a6a','#e8d9c0'][r()*5|0],u,146+j*28-h,w,h);u+=w+1}}}})]]},
+    {sky:sky('#ffe9bd','#fbd79a'),lay:[
+      [.3,layer(a=>{for(let x=0;x<800;x+=40){a.R('#f9d494',x,0,18,224);for(let y=12;y<150;y+=34)a.E('#f2b56b',x+29,y+(x%80?17:0),2.5)}
+        a.R('#7cc0b4',0,150,800,74);a.R('#ffffff',0,147,800,5);for(let x=0;x<800;x+=40)a.R('#69aca0',x,156,2,68);
+        for(let x=30;x<800;x+=200){a.R('#ffffff',x,34,66,76);a.R('#6ec9ec',x+5,39,56,66);a.E('#ffffff',x+24,60,11,5);a.R('#58b947',x+5,92,56,13);a.R('#ffffff',x+31,39,4,66);a.R('#ffffff',x+5,70,56,4);a.P('#e0557a',[x-9,28,x+18,28,x+2,108,x-9,114]);a.P('#e0557a',[x+75,28,x+48,28,x+64,108,x+75,114]);
+          a.R(x%400<100?'#2c62b8':'#8a4fd0',x+112,42,44,54);a.R('#ffffff',x+115,45,38,48);x%400<100?(a.R('#1a1147',x+117,47,34,44),a.P('#ffd23f',[x+134,52,x+138,64,x+149,68,x+138,72,x+134,85,x+130,72,x+119,68,x+130,64])):(a.E('#2f9e55',x+134,69,15),a.E('#ffffff',x+134,69,9),a.E(INK,x+134,69,4))}})],
+      [.55,layer(a=>{for(let x=100;x<800;x+=265){a.R('#a8703f',x,128,70,84);a.R('#c98a4b',x+3,131,64,78);for(let j=0;j<3;j++){a.R('#a8703f',x+7,136+j*25,56,20);a.E('#ffd23f',x+35,146+j*25,3)}
+          a.R('#d9573c',x+8,112,16,16);a.R('#2f9be8',x+24,118,10,10);a.E('#ffd23f',x+50,119,9);a.R('#8a5a3a',x+140,140,4,72);a.P('#ffffff',[x+130,112,x+154,112,x+164,142,x+120,142]);a.R('#8a5a3a',x+128,209,28,4)}})]]}];
 }
 
 /* ---------- Livelli ---------- */
-const NAMES=['Il giardino della scuola','I tetti di notte','L\'ufficio del Preside'];
+const NAMES=['Il giardino della scuola','I tetti di notte','L\'ufficio del Preside','Casa: prima i compiti!'];
+const ORDER=[3,0,1,2]; // ordine di gioco: casa, giardino, tetti, ufficio
+const DIFF=[a=>[a(9)+1,'+',a(9)+1],a=>{const y=a(8)+1;return[y+a(9)+1,'−',y]},a=>[a(4)+2,'×',a(8)+2],a=>[a(20)+10,'+',a(20)+5]]; // i quattro esercizi
 function build(n){
-  const W=[184,204,167][n],g=Array.from({length:14},()=>Array(W).fill(' ')),E=[],box={},talk=[];
+  const W=[184,204,167,152][n],g=Array.from({length:14},()=>Array(W).fill(' ')),E=[],box={},talk=[],quiz=[],mob=[];
   const top=x=>{for(let y=1;y<14;y++)if('#SP'.includes(g[y][x])&&g[y][x]!=' ')return y;return 12};
   const G=(a,b,t=12)=>{for(let x=a;x<b;x++)for(let y=t;y<14;y++)g[y][x]='#'};
   const q=(x,y,it='biglia')=>{g[y][x]='?';box[x+','+y]=it},B=(a,b,y)=>{for(let x=a;x<b;x++)if(g[y][x]==' ')g[y][x]='B'};
@@ -264,10 +279,21 @@ function build(n){
   const C=(x,y,k)=>{for(let i=0;i<k;i++)g[y][x+i]='o'};
   const say=(x,s)=>talk.push({x:x*T,s}),ck=x=>E.push({t:'band',x:x*T,y:top(x)*T-28,w:12,h:28});
   const lift=(x,y,ax,ay,k=0)=>E.push({t:'lift',x:x*T,y:y*T,bx:x*T,by:y*T,w:48,h:8,ax,ay,k});
+  const sofa=(im,x)=>{for(let i=0;i<5;i++)g[11][x+i]='~';mob.push([im,x*T+40,12*T+1])},tav=x=>{for(let i=0;i<4;i++)g[10][x+i]='=';mob.push(['tavolo',x*T+32,12*T+1])};
+  const ex=x=>{const a=k=>Math.floor(Math.random()*k),[p,o,r]=DIFF[quiz.length](a),v=o=='+'?p+r:o=='×'?p*r:p-r,set=new Set([v]);
+    while(set.size<3){const w=v+a(9)-4;if(w>=0)set.add(w)}const A=[...set].sort((m,n)=>m-n),z={x,t:`${p} ${o} ${r} = ?`,v,A,done:false};
+    A.forEach((_,i)=>{g[8][x+i*3]='A';box[(x+i*3)+',8']={z,i}});quiz.push(z)};
   let goal=0,arena=0;
+  if(n==3){
+    G(0,40);G(44,84);G(91,W);
+    say(3,'Mamma: «Sirio, non esci finché non fai i compiti!»');say(36,'Sirio: «Il pavimento è lava!»');say(47,'Papà: «Non si salta sul divano!»');say(74,'Nonna: «Sirio, metti le ciabatte!»');say(108,'Mamma: «E la cameretta? L\'hai messa in ordine?»');
+    sofa('letto',7);C(8,7,3);ex(16);q(28,8,'merenda');e('compito',32);e('zaino',36);C(40,8,4);
+    sofa('divano',49);C(50,6,3);q(51,3,'vita');ex(58);e('compito',70,73);tav(75);C(75,8,4);ck(81);M(86,89,10);C(86,8,3);
+    ex(95);q(105,8,'potenza');e('zaino',108);tav(110);C(110,8,4);e('compito',116);e('libro',118);ex(122);C(131,10,4);goal=138;
+  }
   if(n==0){
     G(0,38);G(41,70);G(73,110);G(113,W);
-    say(3,'Mamma: «Sirio, hai fatto i compiti?»');say(24,'Papà: «Sirio, non correre!»');say(75,'Vicina: «Scendi subito da lì!»');say(142,'Maestra: «Sirio, mi stai ascoltando?»');
+    say(3,'Mamma: «Sirio, torna per cena!»');say(24,'Papà: «Sirio, non correre!»');say(75,'Vicina: «Scendi subito da lì!»');say(142,'Maestra: «Sirio, mi stai ascoltando?»');
     q(14,8);B(18,23,8);q(19,8,'merenda');q(21,8);q(20,4);e('compito',21,33,35);pipe(28,2);
     C(38,8,3);pipe(45,3,1);q(53,8,'skate');B(58,62,8);C(58,7,4);e('zaino',62);q(65,8,'potenza');C(70,8,3);
     e('compito',76);st(79,[1,2,3,3,2,1]);C(81,6,2);ck(88);q(92,8,'stella');e('compito',97,99,101);e('zaino',104);C(97,10,6);
@@ -294,7 +320,7 @@ function build(n){
     ck(133);q(136,8,'potenza');q(138,8,'vita');M(147,151,9);M(158,162,9);arena=141;
     E.push({t:'preside',x:160*T,y:12*T-40,w:26,h:40,vx:0,vy:0,hp:6,k:0,inv:0});
   }
-  return {n,W,g,E,box,talk,goal:goal*T,arena:arena*T};
+  return {n,W,g,E,box,talk,mob,quiz:quiz.length?quiz:null,goal:goal*T,arena:arena*T};
 }
 
 /* ---------- Audio ---------- */
@@ -306,14 +332,15 @@ const SFX={jump:()=>tone(260,.18,'square',.04,0,620),biglia:()=>seq([1175,1568],
 const TUNE=[ // melodie originali, semitoni da La3; null = pausa
   {s:.135,m:[3,7,10,7,12,10,7,null,5,8,12,8,15,12,8,null,3,7,10,15,14,12,10,7,8,5,2,5,3,null,3,null],b:[-9,-4,-9,-2,-9,-4,-2,-9]},
   {s:.17,m:[0,null,7,null,3,2,0,null,-2,null,5,null,2,0,-2,null,-4,0,3,8,7,null,3,null,2,5,8,11,12,null,null,null],b:[-12,-12,-14,-14,-16,-16,-13,-13]},
-  {s:.12,m:[0,0,null,1,0,null,-4,null,0,0,null,3,1,null,0,null,5,5,null,6,5,null,1,null,4,1,-2,1,0,null,-1,null],b:[-12,-12,-12,-11,-7,-7,-8,-13]}];
+  {s:.12,m:[0,0,null,1,0,null,-4,null,0,0,null,3,1,null,0,null,5,5,null,6,5,null,1,null,4,1,-2,1,0,null,-1,null],b:[-12,-12,-12,-11,-7,-7,-8,-13]},
+  {s:.15,m:[3,null,3,5,7,null,3,null,8,null,7,5,7,null,null,null,10,null,10,8,7,null,5,null,3,5,7,2,3,null,null,null],b:[-9,-9,-4,-9,-2,-4,-2,-9]}];
 function music(){if(!ac||state!='play'||mute){mTimer=0;return}const u=TUNE[lv.n],hz=k=>220*2**(k/12);if(!mTimer||mTimer<ac.currentTime)mTimer=ac.currentTime+.05;while(mTimer<ac.currentTime+.25){const i=mus++%32,at=mTimer-ac.currentTime;if(u.m[i]!=null)tone(hz(u.m[i]),u.s*1.1,'square',.018,at);if(i%4==0)tone(hz(u.b[i>>2]),u.s*2,'triangle',.07,at);if(i%4==2)tone(hz(u.b[i>>2]+7),u.s,'triangle',.04,at);mTimer+=u.s}}
 setInterval(music,90);
 
 /* ---------- Stato ---------- */
 let state='menu',hero='sirio',lv=null,P=null,fx=[],cam=0,score=0,coins=0,lives=3,time=300,tick=0,ckpt=null,shake=0,done=0,said='',sayT=0,combo=0;
 const K={l:0,r:0,j:0,b:0,jp:0,bp:0};
-let save={max:0,best:0};try{save={...save,...JSON.parse(localStorage.getItem('super-sirio')||'{}')};if(HERO[save.hero])hero=save.hero}catch{}
+let save={max:0,best:0};try{save={...save,...JSON.parse(localStorage.getItem('super-sirio')||'{}')};if(HERO[save.hero])hero=save.hero;if(save.v!=2){if(save.max)save.max++;save.v=2}}catch{} // v2: aggiunto il livello casa all'inizio
 const store=()=>{save.hero=hero;try{localStorage.setItem('super-sirio',JSON.stringify(save))}catch{}};
 const px=(s,x,y)=>fx.push({s,x,y,k:0});
 const pts=(n,x,y,s)=>{score+=n;px(s||String(n),x,y)};
@@ -321,17 +348,21 @@ const bits=(x,y,q,n=8)=>{for(let i=0;i<n;i++)fx.push({q,x,y,vx:(Math.random()-.5
 function newPlayer(x,y,pw=0){return{x,y,w:12,h:pw?27:19,vx:0,vy:0,pw,dir:1,gr:false,inv:0,star:0,skate:false,coy:0,buf:0,on:null,an:0,thr:0,dead:0}}
 function load(n,keep){
   const at=keep&&ckpt;if(!keep)ckpt=null;const pw=!keep&&P&&!P.dead?P.pw:0;
-  lv=build(n);P=newPlayer(at?at.x:40,(at?at.y:12*T)-40,pw);if(at){lv.E.forEach(e=>{if(e.t=='band'&&e.x<=at.x)e.up=1});lv.talk=lv.talk.filter(t=>t.x>at.x)}
-  fx=[];cam=Math.max(0,P.x-140);time=300;tick=0;done=0;combo=0;mus=0;state='play';say(NAMES[n]);
+  const old=keep&&lv.quiz;lv=build(ORDER[n]);lv.k=n;
+  old?.forEach((z,i)=>{if(z.done)solve(lv.quiz[i])}); // gli esercizi già fatti restano fatti
+  P=newPlayer(at?at.x:40,(at?at.y:12*T)-40,pw);if(at){lv.E.forEach(e=>{if(e.t=='band'&&e.x<=at.x)e.up=1});lv.talk=lv.talk.filter(t=>t.x>at.x)}
+  fx=[];cam=Math.max(0,P.x-140);time=300;tick=0;done=0;combo=0;mus=0;state='play';say(NAMES[lv.n]);
 }
+const todo=()=>lv.quiz?lv.quiz.filter(z=>!z.done).length:0;
+function solve(z){z.done=true;z.A.forEach((_,i)=>lv.g[8][z.x+i*3]='U')}
 function say(s,k=170){s=s.replace('Sirio',HERO[hero].name);said=s;sayT=k;$('voce').textContent=s;$('voce').hidden=!s}
-const solid=(x,y)=>{if(x<0||x>=lv.W)return true;if(y<0||y>13)return false;const q=lv.g[y][x];return q!=' '&&q!='o'&&q!='-'};
+const solid=(x,y)=>{if(x<0||x>=lv.W)return true;if(y<0||y>13)return false;const q=lv.g[y][x];return q!=' '&&q!='o'&&!'-=~'.includes(q)};
 const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function move(e){ // urti con le mattonelle
   e.wall=0;e.x+=e.vx;let y0=Math.floor(e.y/T),y1=Math.floor((e.y+e.h-.01)/T);
   if(e.vx){const x=Math.floor((e.vx>0?e.x+e.w-.01:e.x)/T);for(let y=y0;y<=y1;y++)if(solid(x,y)){e.x=e.vx>0?x*T-e.w:(x+1)*T;e.wall=Math.sign(e.vx);break}}
   const pb=e.y+e.h;e.y+=e.vy;e.gr=false;e.head=null;const x0=Math.floor(e.x/T),x1=Math.floor((e.x+e.w-.01)/T);
-  if(e.vy>=0){const y=Math.floor((e.y+e.h)/T);for(let x=x0;x<=x1;x++)if(solid(x,y)||(lv.g[y]?.[x]=='-'&&pb<=y*T+.01)){e.y=y*T-e.h;e.vy=0;e.gr=true;break}}
+  if(e.vy>=0){const y=Math.floor((e.y+e.h)/T);for(let x=x0;x<=x1;x++)if(solid(x,y)||('-=~'.includes(lv.g[y]?.[x]||'!')&&pb<=y*T+.01)){e.y=y*T-e.h;e.vy=0;e.gr=true;break}}
   else{const y=Math.floor(e.y/T);let best=null,bd=99;for(let x=x0;x<=x1;x++)if(solid(x,y)){const d=Math.abs(x*T+8-e.x-e.w/2);if(d<bd)bd=d,best=x}if(best!=null){e.y=(y+1)*T;e.vy=0;e.head=[best,y]}}
 }
 function coin(x,y){coins++;score+=50;SFX.biglia();if(coins>=100){coins-=100;life(x,y)}}
@@ -341,6 +372,9 @@ function bump([x,y]){
   if(q=='?'){lv.g[y][x]='U';const it=lv.box[x+','+y];
     if(it=='biglia'){coin(X+8,Y);fx.push({im:S.biglia[0],x:X+8,y:Y-4,vx:0,vy:-4,k:0})}
     else{let t=it=='potenza'?(P.pw?'gavettone':'merenda'):it;lv.E.push({t,item:1,x:X+1,y:Y,w:t=='skate'?24:14,h:t=='skate'?9:14,vx:0,vy:0,rise:16});tone(300,.3,'square',.04,0,700)}}
+  else if(q=='A'){const{z,i}=lv.box[x+','+y];
+    if(z.A[i]==z.v){solve(z);z.t=z.t.replace('?',z.v);SFX.vita();pts(500,X,Y-20,'Giusto!');bits(X+8,Y,'#ffd23f',12);const m=todo();say(m?`Mamma: «Bravo, Sirio!» Compiti da fare: ${m}`:'Compiti finiti! La porta è aperta')}
+    else{lv.g[y][x]='U';SFX.giu();px('Sbagliato!',X,Y-20);say('Risposta sbagliata: arriva un altro compito!');lv.E.push({t:'compito',x:Math.min(P.x+80,lv.goal-40),y:20,w:14,h:16,vx:-.5,vy:0})}}
   else if(q=='B'){if(P.pw){lv.g[y][x]=' ';bits(X+8,Y+8,TH[lv.n].brick,10);SFX.rompi();score+=20}}else return;
   fx.push({bump:1,x:X,y:Y,k:0});
   if(lv.g[y-1]?.[x]=='o'){lv.g[y-1][x]=' ';coin(X,Y-16)}
@@ -370,8 +404,8 @@ function step(){
   fx=fx.filter(f=>f.k<(f.bump?10:f.s?55:f.im?70:40));
   if(shake)shake--;if(sayT&&!--sayT)$('voce').hidden=true;
   const jp=K.jp,bp=K.bp;K.jp=K.bp=0;
-  if(P.dead){P.dead++;if(P.dead>22){P.vy+=.25;P.y+=P.vy}if(P.dead>130){lives--;if(lives<=0)gameOver();else load(lv.n,true)}return}
-  if(!done&&tick%60==0&&--time<=0){time=0;say('Tempo scaduto: è ora dei compiti!');die();return}
+  if(P.dead){P.dead++;if(P.dead>22){P.vy+=.25;P.y+=P.vy}if(P.dead>130){lives--;if(lives<=0)gameOver();else load(lv.k,true)}return}
+  if(!done&&tick%60==0&&--time<=0){time=0;say(lv.quiz?'Tempo scaduto: tutti a letto!':'Tempo scaduto: è ora dei compiti!');die();return}
   for(const t of lv.talk)if(!t.d&&P.x>t.x){t.d=1;if(tick>100||t.x>60)say(t.s)}
   if(lv.talk[0]&&!lv.talk[0].x0&&tick==175&&P.x<400&&lv.talk[0].d){say(lv.talk[0].s);lv.talk[0].x0=1}
   // piattaforme mobili
@@ -387,7 +421,8 @@ function step(){
   P.vy=Math.min(5.5,P.vy+(P.vy<0&&K.j?.2:.44));
   if(bp&&P.pw==2&&!done&&lv.E.filter(e=>e.t=='palla').length<2){lv.E.push({t:'palla',x:P.x+(P.dir>0?10:-6),y:P.y+6,w:8,h:8,vx:P.dir*4.2,vy:1,k:0});P.thr=10;SFX.lancia()}
   if(P.thr)P.thr--;
-  const pb=P.y+P.h;P.on=null;move(P);if(P.head)bump(P.head);
+  const pb=P.y+P.h;P.on=null;const pv=P.vy;move(P);if(P.head)bump(P.head);
+  if(P.gr&&pv>2&&K.j&&lv.g[Math.floor((P.y+P.h)/T)]?.[Math.floor((P.x+6)/T)]=='~'){P.vy=-6.6;P.gr=false;SFX.jump()} // letto e divano fanno da trampolino
   for(const e of lv.E)if(e.t=='lift'&&P.vy>=0&&P.x+P.w>e.x&&P.x<e.x+e.w&&P.y+P.h>=e.y-1&&pb<=e.y+7){P.y=e.y-P.h;P.vy=0;P.gr=true;P.on=e}
   if(P.gr)combo=0;P.an+=Math.abs(P.vx)*.09;
   if(P.inv)P.inv--;if(P.star)P.star--;
@@ -397,7 +432,9 @@ function step(){
   if(lv.arena&&!lv.lock&&P.x>lv.arena+24)lv.lock=1;
   let tc=P.x-150+P.dir*18;if(lv.lock){tc=lv.arena;if(P.x<lv.arena+2){P.x=lv.arena+2;P.vx=0}}
   cam+=(Math.max(0,Math.min(lv.W*T-VW,tc))-cam)*.12;
-  if(lv.goal&&!done&&P.x+P.w>lv.goal){done=1;const h=Math.max(0,Math.round((12*T-P.y-P.h)/16));pts(500+h*500,P.x,P.y-10,h>4?'Che marachella! '+(500+h*500):0);SFX.campana();P.vx=0;P.star=P.inv=0;say('DRIIIN! Ricreazione!')}
+  if(lv.goal&&!done&&P.x+P.w>lv.goal&&todo()){P.x=lv.goal-P.w;P.vx=0;if(!sayT)say(`Mamma: «Prima finisci i compiti! Ne mancano ${todo()}.»`)}
+  else if(lv.quiz&&!done&&P.x+P.w>lv.goal){done=1;pts(1000,P.x,P.y-10);SFX.vinci();P.vx=0;P.star=P.inv=0;say('Mamma: «Bravo, Sirio! Adesso puoi uscire.»')}
+  else if(lv.goal&&!done&&P.x+P.w>lv.goal){done=1;const h=Math.max(0,Math.round((12*T-P.y-P.h)/16));pts(500+h*500,P.x,P.y-10,h>4?'Che marachella! '+(500+h*500):0);SFX.campana();P.vx=0;P.star=P.inv=0;say('DRIIIN! Ricreazione!')}
   if(done&&++done==190){score+=time*10;finish()}
   // nemici, oggetti e proiettili
   const add=[];
@@ -479,13 +516,18 @@ function draw(){
   backdrop(n,X);c.translate(-X,sy);
   // inchiostro nei vuoti del terzo livello
   if(n==2){c.fillStyle='#2b1d9c';c.fillRect(X,206,VW,20);c.fillStyle='#6a58e8';for(let x=Math.floor(X/16)*16;x<X+VW+16;x+=16)c.fillRect(x+Math.sin(tick*.05+x)*3,206,10,2)}
+  if(n==3){c.fillStyle='#e8481f';c.fillRect(X,204,VW,22);for(let x=Math.floor(X/16)*16;x<X+VW+16;x+=16){c.fillStyle='#ffb02e';c.fillRect(x+Math.sin(tick*.05+x)*3,204,11,3);c.fillRect(x+5,213+Math.sin(tick*.08+x)*2,3,3)}}
+  for(const[im,x,y]of lv.mob)blit(S[im],x,y);
+  if(lv.quiz)house();
   for(const e of lv.E)if(e.t=='matita'&&e.y<e.base)blit(S.matita,e.x+e.w/2,e.y+32);
   for(const e of lv.E)if(e.item&&e.rise)item(e);
-  if(lv.goal){const g=lv.goal+6;c.fillStyle=INK;c.fillRect(g-3,46,7,146);c.fillStyle='#e23a2e';c.fillRect(g-2,47,5,145);c.fillStyle='#ff8a7a';c.fillRect(g-2,47,1.5,145);c.save();c.translate(g+.5,44);if(done&&done<80)c.rotate(Math.sin(done*.6)*.4);blit(S.camp,0,18,0,.75);c.restore();blit(S.gatto,lv.goal+90,192,1)}
+  if(lv.goal&&lv.quiz)blit(S.gatto,lv.goal+90,192,1);
+  else if(lv.goal){const g=lv.goal+6;c.fillStyle=INK;c.fillRect(g-3,46,7,146);c.fillStyle='#e23a2e';c.fillRect(g-2,47,5,145);c.fillStyle='#ff8a7a';c.fillRect(g-2,47,1.5,145);c.save();c.translate(g+.5,44);if(done&&done<80)c.rotate(Math.sin(done*.6)*.4);blit(S.camp,0,18,0,.75);c.restore();blit(S.gatto,lv.goal+90,192,1)}
   const bp=new Map(fx.filter(f=>f.bump).map(f=>[f.x+','+f.y,-Math.sin(f.k/10*Math.PI)*6]));
   for(let x=Math.max(0,X/T|0);x<=Math.min(lv.W-1,(X+VW)/T|0);x++)for(let y=0;y<14;y++){
-    const q=lv.g[y][x];if(q==' ')continue;const a=x*T;let b=y*T+(bp.get(x*T+','+y*T)||0);
+    const q=lv.g[y][x];if(q==' '||q=='='||q=='~')continue;const a=x*T;let b=y*T+(bp.get(x*T+','+y*T)||0);
     if(q=='o'){blit(S.biglia[(tick>>3)%4],a+8,b+14);continue}
+    if(q=='A'){const{z,i}=lv.box[x+','+y];c.drawImage(S.risp,a,b,16,16);c.font='400 13px "Jersey 10",monospace';c.textAlign='center';c.fillStyle=INK;c.fillText(z.A[i],a+8,b+12.5);continue}
     if(q=='P'){if(lv.g[y][x-1]!='P')c.drawImage(lv.g[y-1][x]=='P'?S.pB:S.pT,a,b,32,16);continue}
     c.drawImage(q=='#'?(y&&lv.g[y-1][x]=='#'?t.f:t.g):q=='?'?S.q[(tick>>4)%2]:q=='U'?S.U:t[q],a,b,16,16);
     if(q=='#'){c.fillStyle=INK;if(x&&lv.g[y][x-1]!='#')c.fillRect(a,b,1,16);if(x<lv.W-1&&lv.g[y][x+1]!='#')c.fillRect(a+15,b,1,16)}
@@ -509,6 +551,14 @@ function draw(){
   c.setTransform(2,0,0,2,0,0);
   const b=lv.lock&&lv.E.find(e=>e.t=='preside');if(b){label('Preside Brontolone',VW/2,206,12);c.fillStyle=INK;c.fillRect(VW/2-62,209,124,10);for(let i=0;i<6;i++){c.fillStyle=i<b.hp?'#e23a2e':'#6a6390';c.fillRect(VW/2-60+i*20,211,18,6)}}
 }
+function house(){ // lavagne degli esercizi e porta di casa
+  for(const z of lv.quiz){const x=z.x*T+56;blit(S.lavagna,x,106);c.font=`400 ${z.t.length>10?18:21}px "Jersey 10",monospace`;c.textAlign='center';c.fillStyle=z.done?'#ffe14d':'#ffffff';c.fillText(z.t,x,93)}
+  const g=lv.goal,o=!todo();c.fillStyle='#ef9a5a';c.fillRect(g+2,0,34,132);c.fillStyle=INK;c.fillRect(g+1,0,1.5,132);c.fillRect(g+35,0,1.5,132);c.fillRect(g-2,130,42,62);
+  c.fillStyle='#ffffff';c.fillRect(g,132,38,60);c.fillStyle=o?'#8fdcee':'#2f7f5f';c.fillRect(g+4,136,30,56);
+  if(o){c.fillStyle='#58b947';c.fillRect(g+4,176,30,16);c.fillStyle='#ffe26b';c.fillRect(g+22,142,8,8)}
+  else{c.fillStyle='#256650';c.fillRect(g+8,141,22,18);c.fillRect(g+8,165,22,20);c.fillStyle='#ffd23f';c.fillRect(g+7,161,5,4)}
+  label(o?'Aperta':'Chiusa',g+19,126,10);
+}
 const item=e=>blit(S[e.t],e.x+e.w/2,e.y+e.h+1);
 let tt=0;
 function title(){
@@ -521,16 +571,16 @@ function title(){
 }
 
 /* ---------- Schermate ---------- */
-function hud(){$('hS').textContent=score;$('hC').textContent=coins;$('hL').textContent=lives;$('hT').textContent=time}
+function hud(){$('hS').textContent=score;$('hC').textContent=coins;$('hL').textContent=lives;$('hT').textContent=time;const h=lv?.quiz;$('hQ').hidden=!h;if(h)$('hQ').textContent=`Compiti ${h.length-todo()}/${h.length}`;$('hN').textContent=h?'Tempo':'Compiti tra'}
 let onA=null;
 function show(im,t,p,a,fn){$('mI').replaceChildren(copy(im));$('mT').textContent=t;$('mP').textContent=p;$('mA').textContent=a;onA=fn;if(!$('msg').open)$('msg').showModal();$('mA').focus()}
 const copy=im=>{const k=mk(im.width,im.height);k.getContext('2d').drawImage(im,0,0);return k};
 function mode(m){state=m;const pl=m!='menu';document.body.className=(pl?'play':'menu')+(touch?' touch':'');$('hud').hidden=$('pad').hidden=$('k2').hidden=!pl;$('menu').hidden=pl;if(!pl){$('voce').hidden=true;menu()}K.l=K.r=K.j=K.b=K.jp=K.bp=0}
 function start(n){audio();score=coins=0;lives=5;P=null;load(n);mode('play');hud()}
 function finish(){save.best=Math.max(save.best,score);state='wait';
-  if(lv.n<2){save.max=Math.max(save.max,lv.n+1);store();show(S.gatto,'Livello finito!',['Kirikù fa le fusa: «Miao! Il Preside è scappato sui tetti. Occhio ai libri che lanciano i 4!»','Kirikù: «Miao! I giochi sono nel suo ufficio. Saltagli in testa tre volte, oppure bersaglialo di gavettoni.»'][lv.n]+` Punti: ${score}.`,'Avanti',()=>{const n=lv.n+1;load(n);mode('play')})}
+  if(lv.k<3){save.max=Math.max(save.max,lv.k+1);store();show(S.gatto,lv.k?'Livello finito!':'Compiti finiti!',['Kirikù: «Miao! Compiti fatti, ma il Preside si è preso tutti i giochi. Corri in giardino!»','Kirikù fa le fusa: «Miao! Il Preside è scappato sui tetti. Occhio ai libri che lanciano i 4!»','Kirikù: «Miao! I giochi sono nel suo ufficio. Saltagli in testa tre volte, oppure bersaglialo di gavettoni.»'][lv.k]+` Punti: ${score}.`,'Avanti',()=>{const n=lv.k+1;load(n);mode('play')})}
   else{store();show(S.scatola,'Hai vinto!',`${HERO[hero].name} si è ripreso tutti i giochi, e i compiti possono aspettare. Punti: ${score}. Record: ${save.best}.`,'Gioca ancora',()=>start(0))}}
-function gameOver(){save.best=Math.max(save.best,score);store();state='wait';const n=lv.n;show(S.compito0,'Ti tocca fare i compiti!',`Vite finite. Punti: ${score}. Record: ${save.best}.`,'Riprova il livello',()=>start(n))}
+function gameOver(){save.best=Math.max(save.best,score);store();state='wait';const n=lv.k;show(S.compito0,'Ti tocca fare i compiti!',`Vite finite. Punti: ${score}. Record: ${save.best}.`,'Riprova il livello',()=>start(n))}
 function pause(){if(state!='play')return;state='wait';show(S[hero+'10stand'],'Pausa','Merenda veloce, poi si riparte.','Continua',()=>mode('play'))}
 $('mA').onclick=()=>$('msg').close(); // la chiusura esegue l'azione, anche se è il browser a chiudere
 $('mB').onclick=()=>{onA=()=>mode('menu');$('msg').close()};
@@ -541,7 +591,7 @@ function menu(){
   $('bR').hidden=!save.max;$('bR').textContent='Riprendi dal livello '+(save.max+1);
 }
 function castList(){
-  const l=[[S.sirio10stand,'Sirio','Combinaguai velocissimo. Odia i compiti, ama giocare.'],[S.luca10stand,'Luca','L\'amico di Sirio: più lento, ma salta più in alto.'],[S.gatto,'Kirikù','Il gatto che ti aspetta a fine livello con un consiglio.'],[S.scatola,'La scatola dei giochi','È da salvare: l\'ha sequestrata il Preside.'],[S.skate,'Skateboard','Corri di più e travolgi i compiti.'],[S.compito0,'Compitino','Il quaderno che ti insegue. Saltagli in testa.'],[S.zaino0,'Zaino Pesante','Si chiude: poi calcialo contro gli altri.'],[S.matita,'Matitona','Spunta dai tubi. È appuntita, non saltarci sopra.'],[S.libro0,'Libro Volante','Lancia i 4 in pagella dall\'alto.'],[S.preside0,'Preside Brontolone','Il boss finale. Tira note sul registro.'],[S.biglia[0],'Biglie','Cento biglie valgono una vita.'],[S.merenda,'Merenda','Diventi grande e resisti a un colpo.'],[S.gavettone,'Gavettone','Lancia palloncini d\'acqua.'],[S.stella,'Stella Sirio','Inarrestabile per dieci secondi.'],[S.camp,'Campanella','Il traguardo. Più in alto la tocchi, più punti fai.']];
+  const l=[[S.sirio10stand,'Sirio','Combinaguai velocissimo. Odia i compiti, ama giocare.'],[S.luca10stand,'Luca','L\'amico di Sirio: più lento, ma salta più in alto.'],[S.gatto,'Kirikù','Il gatto che ti aspetta a fine livello con un consiglio.'],[S.scatola,'La scatola dei giochi','È da salvare: l\'ha sequestrata il Preside.'],[S.skate,'Skateboard','Corri di più e travolgi i compiti.'],[S.compito0,'Compitino','Il quaderno che ti insegue. Saltagli in testa.'],[S.zaino0,'Zaino Pesante','Si chiude: poi calcialo contro gli altri.'],[S.matita,'Matitona','Spunta dai tubi. È appuntita, non saltarci sopra.'],[S.libro0,'Libro Volante','Lancia i 4 in pagella dall\'alto.'],[S.preside0,'Preside Brontolone','Il boss finale. Tira note sul registro.'],[S.lavagna,'Compiti','A casa: dai una testata al numero giusto. Se sbagli arriva un Compitino.'],[S.biglia[0],'Biglie','Cento biglie valgono una vita.'],[S.merenda,'Merenda','Diventi grande e resisti a un colpo.'],[S.gavettone,'Gavettone','Lancia palloncini d\'acqua.'],[S.stella,'Stella Sirio','Inarrestabile per dieci secondi.'],[S.camp,'Campanella','Il traguardo. Più in alto la tocchi, più punti fai.']];
   $('cL').replaceChildren(...l.map(([im,n,d])=>{const li=document.createElement('li'),t=document.createElement('span'),b=document.createElement('b');b.textContent=n;t.append(b,d);li.append(copy(im),t);return li}));
 }
 $('bG').onclick=()=>start(0);$('bR').onclick=()=>start(save.max);
@@ -570,8 +620,8 @@ function frame(t){requestAnimationFrame(frame);acc=Math.min(100,acc+t-last);last
 function art(){makeSprites();makeTiles();castList();menu()}
 makeBg();art();mode('menu');requestAnimationFrame(frame);
 const hot=window.claude?.hot; // riprende la partita se la pagina viene aggiornata
-hot?.snapshot?.(()=>state=='menu'||!lv?{}:{n:lv.n,hero,score,coins,lives,pw:P.pw});
-hot?.ready?.(d=>{if(d?.n==null||state!='menu')return;hero=d.hero;P=null;load(d.n);({score,coins}=d);lives=Math.max(1,d.lives);if(d.pw){P.pw=d.pw;P.h=27}mode('play');hud();pause()});
+hot?.snapshot?.(()=>state=='menu'||!lv?{}:{k:lv.k,hero,score,coins,lives,pw:P.pw});
+hot?.ready?.(d=>{const k=d?.k??(d?.n==null?-1:ORDER.indexOf(d.n));if(k<0||state!='menu')return;hero=d.hero;P=null;load(k);({score,coins}=d);lives=Math.max(1,d.lives);if(d.pw){P.pw=d.pw;P.h=27}mode('play');hud();pause()});
 document.fonts?.load('400 20px "Jersey 10"').then(art).catch(()=>{});
 </script>
 </body>
