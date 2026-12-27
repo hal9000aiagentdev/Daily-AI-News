@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Super Sirio</title>
-<meta name="claude:search" content="Super Sirio, gioco arcade a piattaforme in italiano, in stile Super Mario, in pixel art. Si sceglie tra Sirio e Luca, si corre e si salta su compiti, zaini e libri volanti in quattro livelli, dalla casa dove si risolvono tabelline ed esercizi di matematica colpendo il blocco giusto, fino al Preside Brontolone. Si gioca con la tastiera o con i pulsanti touch. Platform, videogioco, jump and run.">
+<meta name="claude:search" content="Super Sirio, gioco arcade a piattaforme in italiano, in stile Super Mario, in pixel art. Si sceglie tra Sirio e Luca, si corre e si salta su compiti, zaini e libri volanti in sei livelli, dalla casa dove si risolvono tabelline ed esercizi di matematica colpendo il blocco giusto, fino al Preside Brontolone, alla cena e all'ora di andare a letto. Si gioca con la tastiera o con i pulsanti touch. Platform, videogioco, jump and run.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -200,6 +200,33 @@ function makeSprites(){
   S.letto=spr(164,68,p=>{p.r('#8a5a3a',2,10,9,56);p.r('#8a5a3a',153,28,9,38);p.r('#a8703f',2,48,160,12);p.r('#ffffff',11,34,142,16);p.e('#e4ecf7',28,30,16,8);p.r('#2f9be8',50,32,103,22);p.r('#8fd4ff',50,32,103,4);for(let i=0;i<4;i++)p.e('#ffd23f',64+i*24,45,4)});
   S.tavolo=spr(132,70,p=>{p.r('#8a5a3a',12,14,8,54);p.r('#8a5a3a',112,14,8,54);p.r('#ffffff',2,4,128,8);for(let i=0;i<8;i++)p.p(i%2?'#e23a2e':'#ffffff',2+i*16,10,18+i*16,10,18+i*16,22,10+i*16,27,2+i*16,22)});
   S.risp=spr(32,32,p=>{p.r(INK,0,0,32,32);p.r('#ffffff',2,2,28,28);p.r('#1c6fc2',2,2,28,3);p.r('#cfd8ea',2,27,28,3)},false);
+  const ft=(p,a,q)=>{p.l(q,4,14,31,13-a,36);p.l(q,4,24,31,25+a,36)};
+  for(const i of[0,1]){const a=i?-3:3;
+    S['broccolo'+i]=spr(38,40,p=>{ft(p,a,'#4f8a2e');p.r('#a9d46a',11,17,16,16);p.r('#86b54a',11,17,5,16);p.e('#2f8f45',9,13,8);p.e('#2f8f45',28,13,8);p.e('#3aa855',19,9,10,8);p.e('#5cc972',22,6,4,3);p.e('#5cc972',30,11,3);face(p,20,19)});
+    S['pecora'+i]=spr(42,40,p=>{ft(p,a,'#3a3550');for(const[x,y]of[[10,14],[18,9],[27,10],[32,17],[29,25],[19,28],[10,24]])p.e('#ffffff',x,y,8);p.e('#ffffff',20,18,12);p.e('#d9deef',11,27,6,3);p.e('#4a4460',29,18,8,9);p.r('#ffffff',25,15,4,4);p.r('#ffffff',31,15,4,4);p.r(INK,26,17,3,2);p.r(INK,32,17,3,2)});
+    S['polpo'+i]=spr(38,44,p=>{p.l('#7a3b1e',4,12,30,12-a,40);p.l('#7a3b1e',4,24,30,24+a,40);p.e('#a8562a',19,21,16,15);p.e('#8a431f',12,26,8,8);p.e('#d9402e',19,10,13,5);p.e('#d9402e',10,14,3,5);p.e('#d9402e',27,14,3,6);face(p,21,18)});
+    S['cuscino'+i]=spr(40,44,p=>{p.l('#5a6ad0',4,13,32,13-a,40);p.l('#5a6ad0',4,26,32,26+a,40);p.p('#ffffff',3,8,20,11,37,8,34,21,37,35,20,32,3,35,6,21);p.p('#d5dcf5',3,35,6,24,20,28,34,24,37,35,20,32);p.r('#8fa0ee',8,12,3,17);p.r('#8fa0ee',29,12,3,17);face(p,21,17)});
+    S['forchetta'+i]=spr(64,50,p=>{for(const d of[-1,1])p.p('#ffffff',32,24,32+d*26,i?12:36,32+d*30,i?20:42,32,32);p.r('#c4cddd',28,24,8,24);p.r('#8f9bb5',28,24,3,24);p.r('#c4cddd',20,12,24,14);for(const x of[20,26,33,40])p.r('#c4cddd',x,2,4,12);p.r('#ffffff',21,13,22,2);face(p,33,17)});
+    S['sveglia'+i]=spr(64,48,p=>{for(const d of[-1,1])p.p('#ffffff',32,22,32+d*26,i?8:34,32+d*30,i?16:40,32,32);p.e('#ffd23f',22,9,7,5,-.5);p.e('#ffd23f',42,9,7,5,.5);p.e('#e23a2e',32,26,17);p.e('#fffbe3',32,26,13);face(p,33,20);p.l(INK,2,27,33,37,33)});
+  }
+  S.broccoloX=spr(38,14,p=>{p.e('#2f8f45',19,8,16,4);p.r('#a9d46a',12,9,14,3)});S.pecoraX=spr(42,14,p=>{p.e('#ffffff',20,8,18,4.5);p.e('#4a4460',34,8,5,3)});
+  S.polpetta=spr(36,36,p=>{p.e('#a8562a',18,18,15);p.e('#8a431f',13,23,9,8);p.e('#c97a48',23,11,5,4);p.e('#d9402e',19,6,9,3);p.l(INK,2,11,18,15,18);p.l(INK,2,22,18,26,18)});
+  S.cuscinoX=spr(40,30,p=>{p.p('#ffffff',3,4,20,7,37,4,34,15,37,27,20,24,3,27,6,15);p.p('#d5dcf5',3,27,6,18,20,21,34,18,37,27,20,24);p.l(INK,2,12,14,17,14);p.l(INK,2,24,14,29,14)});
+  S.pisello=spr(24,24,p=>{p.e('#4fae3a',12,12,9);p.e('#a6e07a',15,9,3)});S.zeta=spr(26,26,p=>{p.p('#8fd4ff',4,4,21,4,21,9,12,18,21,18,21,22,4,22,4,17,13,8,4,8)});
+  S.carota=spr(32,64,p=>{p.p('#f07a1c',16,3,29,30,27,63,5,63,3,30);p.p('#c95a10',16,3,3,30,5,63,11,63,10,30);p.l('#c95a10',2,18,14,22,14);p.l('#c95a10',2,14,50,22,50);p.l('#c95a10',2,18,57,24,57);face(p,17,27);p.p('#ffffff',9,40,25,40,22,46,12,46)});
+  S.spazzolino=spr(32,64,p=>{for(let i=0;i<4;i++)p.r(i%2?'#ffffff':'#8fd4ff',4+i*6,3,6,18);p.r('#e0457b',3,18,26,44);p.r('#a82a52',3,18,6,44);face(p,17,28);p.p('#ffffff',9,42,25,42,22,48,12,48)});
+  const plate=q=>spr(52,34,p=>{p.e('#ffffff',26,24,24,8);p.e('#cfd8ea',26,25,16,4);q(p)});
+  S.c40=plate(p=>{for(const[x,y]of[[18,21],[25,22],[32,21],[21,16],[29,16],[25,11]])p.e('#4fae3a',x,y,4.5)});
+  S.c41=plate(p=>{p.p('#e23a2e',6,12,46,12,40,26,12,26);p.e('#f2a63c',26,12,19,5);p.e('#4fae3a',20,12,3,2);p.e('#e23a2e',31,11,3,2)});
+  S.c42=plate(p=>{p.e('#5fb0d9',24,17,15,7);p.p('#5fb0d9',36,17,47,9,47,25);p.e('#bfe3ff',22,20,10,3);p.e('#ffffff',14,15,3);p.r(INK,13,14,2,2)});
+  S.c43=plate(p=>{p.e('#2a7a3a',26,18,16,7);p.e('#3f9a4f',20,14,8,5);p.e('#3f9a4f',33,15,7,5)});
+  S.c44=plate(p=>{p.e('#a8562a',18,18,7);p.e('#a8562a',33,18,7);p.e('#a8562a',26,11,7);p.e('#d9402e',26,8,5,2)});
+  S.c50=spr(34,40,p=>{p.p('#bfe3ff',5,4,29,4,26,37,8,37);p.p('#5ab8f0',6,14,28,14,26,36,8,36);p.r('#ffffff',10,7,3,24)});
+  S.c51=spr(40,42,p=>{p.r('#ffffff',22,3,14,18);p.e('#ffffff',18,24,15,8);p.p('#ffffff',12,26,28,26,26,40,14,40);p.e('#cfd8ea',18,22,12,4)});
+  S.c52=spr(48,38,p=>{p.p('#8a4fd0',3,8,24,12,45,8,45,33,24,37,3,33);p.p('#ffffff',6,5,24,9,24,33,6,29);p.p('#e4ecf7',42,5,24,9,24,33,42,29);p.l('#8d86ad',1.5,10,13,20,15);p.l('#8d86ad',1.5,10,19,20,21);p.e('#ffd23f',33,18,5)});
+  S.c53=spr(44,42,p=>{p.p('#58b947',9,14,6,2,17,10);p.p('#58b947',35,14,38,2,27,10);p.e('#58b947',22,24,18,16);p.e('#ffffff',22,18,8);p.e(INK,23,19,3);p.p('#7a1420',10,28,34,28,28,36,16,36);p.p('#ffffff',14,28,20,28,17,33);p.p('#ffffff',24,28,30,28,27,33)});
+  S.c54=spr(42,42,p=>{p.e('#8a5a3a',10,9,6);p.e('#8a5a3a',32,9,6);p.e('#b87a4a',21,18,15,14);p.e('#e6b98a',21,24,7,5);p.e('#b87a4a',21,34,12,7);p.r(INK,14,15,3,4);p.r(INK,26,15,3,4);p.r(INK,19,21,5,3)});
+  S.gelato=spr(56,80,p=>{p.p('#d99a55',14,38,42,38,28,77);p.l('#a8703f',2,20,42,32,62);p.l('#a8703f',2,36,42,24,62);p.e('#ff9ec0',18,30,13);p.e('#fff3c9',38,30,13);p.e('#7a4226',28,16,13);p.e('#e23a2e',28,5,4);p.e('#ffffff',22,12,3,2)});
   S.band=[0,1].map(u=>spr(34,56,p=>{p.r('#ffffff',4,2,4,52);u?p.p('#2f9e55',8,4,30,11,8,20):p.p('#9a93b8',8,30,24,36,8,44)}));
 }
 
@@ -208,7 +235,12 @@ const TH=[
   {top:'#58b947',tl:'#8edb5c',dirt:'#c9834a',dd:'#a8642f',brick:'#e0703f',bd:'#a8421f'},
   {top:'#d9573c',tl:'#f58560',dirt:'#5b4a8c',dd:'#463773',brick:'#8b7ac7',bd:'#54448f'},
   {top:'#d99a55',tl:'#f5c583',dirt:'#7a3b2a',dd:'#5e2a1d',brick:'#b05a3a',bd:'#6e2f1c'},
-  {top:'#c98a4b',tl:'#f0c084',dirt:'#94603e',dd:'#74462b',brick:'#f2a04e',bd:'#b5621f'}];
+  {top:'#c98a4b',tl:'#f0c084',dirt:'#94603e',dd:'#74462b',brick:'#f2a04e',bd:'#b5621f'},
+  {top:'#f4f1e6',tl:'#ffffff',dirt:'#7fb0c9',dd:'#5b8ca8',brick:'#e86a5a',bd:'#a83a30'},
+  {top:'#6a5bb5',tl:'#9a8be0',dirt:'#3f3680',dd:'#2f2766',brick:'#7f8fe0',bd:'#4a55a8'}];
+// Nei livelli cena e letto gli stessi nemici cambiano aspetto
+const SKIN={4:{compito:'broccolo',zaino:'polpo',guscio:'polpetta',libro:'forchetta',voto:'pisello',matita:'carota'},5:{compito:'pecora',zaino:'cuscino',guscio:'cuscinoX',libro:'sveglia',voto:'zeta',matita:'spazzolino'}};
+const sk=t=>SKIN[lv.n]?.[t]||t;
 let tiles=[],bgs=[];
 function makeTiles(){
   tiles=TH.map((t,n)=>{
@@ -260,17 +292,30 @@ function makeBg(){
         for(let x=30;x<800;x+=200){a.R('#ffffff',x,34,66,76);a.R('#6ec9ec',x+5,39,56,66);a.E('#ffffff',x+24,60,11,5);a.R('#58b947',x+5,92,56,13);a.R('#ffffff',x+31,39,4,66);a.R('#ffffff',x+5,70,56,4);a.P('#e0557a',[x-9,28,x+18,28,x+2,108,x-9,114]);a.P('#e0557a',[x+75,28,x+48,28,x+64,108,x+75,114]);
           a.R(x%400<100?'#2c62b8':'#8a4fd0',x+112,42,44,54);a.R('#ffffff',x+115,45,38,48);x%400<100?(a.R('#1a1147',x+117,47,34,44),a.P('#ffd23f',[x+134,52,x+138,64,x+149,68,x+138,72,x+134,85,x+130,72,x+119,68,x+130,64])):(a.E('#2f9e55',x+134,69,15),a.E('#ffffff',x+134,69,9),a.E(INK,x+134,69,4))}})],
       [.55,layer(a=>{for(let x=100;x<800;x+=265){a.R('#a8703f',x,128,70,84);a.R('#c98a4b',x+3,131,64,78);for(let j=0;j<3;j++){a.R('#a8703f',x+7,136+j*25,56,20);a.E('#ffd23f',x+35,146+j*25,3)}
-          a.R('#d9573c',x+8,112,16,16);a.R('#2f9be8',x+24,118,10,10);a.E('#ffd23f',x+50,119,9);a.R('#8a5a3a',x+140,140,4,72);a.P('#ffffff',[x+130,112,x+154,112,x+164,142,x+120,142]);a.R('#8a5a3a',x+128,209,28,4)}})]]}];
+          a.R('#d9573c',x+8,112,16,16);a.R('#2f9be8',x+24,118,10,10);a.E('#ffd23f',x+50,119,9);a.R('#8a5a3a',x+140,140,4,72);a.P('#ffffff',[x+130,112,x+154,112,x+164,142,x+120,142]);a.R('#8a5a3a',x+128,209,28,4)}})]]},
+    {sky:sky('#c9ecdf','#a5dccb'),lay:[
+      [.3,layer(a=>{for(let y=96;y<152;y+=14)for(let x=0;x<800;x+=20){a.R((x+y)%40<20?'#ffffff':'#eaf6f1',x,y,19,13)}
+        a.R('#ffffff',0,92,800,3);for(let x=20;x<800;x+=200){a.R('#e8836a',x,18,96,56);a.R('#c9624a',x+47,18,2,56);a.R('#f5a48f',x+5,23,38,46);a.R('#f5a48f',x+53,23,38,46);a.E('#ffffff',x+39,60,2.5);a.E('#ffffff',x+57,60,2.5);
+          a.R('#1a1147',x+122,22,54,54);a.R('#ffffff',x+118,18,62,4);a.R('#ffffff',x+118,76,62,4);a.R('#ffffff',x+118,18,4,62);a.R('#ffffff',x+176,18,4,62);a.E('#fff0c4',x+160,38,8);a.E('#ffffff',x+134,52,1.2);a.E('#ffffff',x+146,64,1.2);a.R('#ffffff',x+147,20,3,58)}})],
+      [.55,layer(a=>{for(let x=0;x<800;x+=200){a.R('#5b8ca8',x,146,130,70);a.R('#ffffff',x-3,142,136,6);for(let i=0;i<3;i++){a.R('#79abc6',x+5+i*42,153,36,54);a.E('#ffffff',x+36+i*42,168,2)}
+          a.R('#e23a2e',x+14,124,30,18);a.R('#a82a20',x+10,122,38,4);a.E(INK,x+29,120,3);a.E('#ffd23f',x+72,136,14,7);a.E('#e23a2e',x+66,130,6);a.E('#58b947',x+77,130,6);
+          a.R('#f4f1e6',x+144,84,46,130);a.R('#cfcab8',x+144,132,46,2);a.R('#8d86ad',x+149,104,3,20);a.R('#8d86ad',x+149,142,3,26);a.R('#ffd23f',x+166,98,12,12);a.R('#e0557a',x+160,146,14,16)}})]]},
+    {sky:sky('#2a2668','#443a90'),lay:[
+      [.25,layer(a=>{for(let i=0;i<90;i++)a.E(i%3?'#5c52ad':'#ffe08a',r()*800,r()*140,i%3?2:1.3);
+        a.R('#352c78',0,150,800,74);a.R('#6a5bb5',0,147,800,4);for(let x=30;x<800;x+=200){a.R('#f4f1e6',x,28,76,80);a.R('#120d3a',x+5,33,66,70);a.E('#fff0c4',x+48,56,13);a.E('#120d3a',x+42,52,11);a.E('#ffffff',x+18,48,1.5);a.E('#ffffff',x+26,82,1.5);a.R('#f4f1e6',x+36,33,4,70);a.P('#5a6ad0',[x-10,22,x+20,22,x+2,108,x-10,114]);a.P('#5a6ad0',[x+86,22,x+56,22,x+74,108,x+86,114]);
+          a.P('#ffe08a',[x+142,40,x+147,55,x+162,55,x+150,64,x+155,79,x+142,70,x+129,79,x+134,64,x+122,55,x+137,55])}})],
+      [.55,layer(a=>{for(let x=40;x<800;x+=265){a.R('#2a2260',x,122,84,92);a.R('#1f194c',x+5,127,74,38);a.R('#1f194c',x+5,170,74,38);for(let i=0;i<6;i++)a.R(['#a84f6a','#4f7fb0','#b08a3f','#5a9a7a','#8a6ac0','#b0b4d0'][i],x+9+i*8,140-i%3*4,6,25+i%3*4);a.E('#a87a4a',x+26,194,10);a.E('#a87a4a',x+19,185,4);a.E('#a87a4a',x+33,185,4);a.E('#c9553f',x+60,197,11);
+          a.R('#2a2260',x+130,164,40,50);a.E('#ffdf8a',x+150,146,17,15);a.R('#8a5a3a',x+148,158,4,8)}})]]}];
 }
 
 /* ---------- Livelli ---------- */
-const NAMES=['Il giardino della scuola','I tetti di notte','L\'ufficio del Preside','Casa: prima i compiti!'];
-const ORDER=[3,0,1,2]; // ordine di gioco: casa, giardino, tetti, ufficio
+const NAMES=['Il giardino della scuola','I tetti di notte','L\'ufficio del Preside','Casa: prima i compiti!','È pronta la cena!','Tutti a letto!'];
+const ORDER=[3,0,1,2,4,5]; // ordine di gioco: casa, giardino, tetti, ufficio, cena, letto
 // Esercizi per tema (terza elementare). tab(a,b): tabelline dalla a alla b. Per cambiare difficoltà basta modificare qui.
 const rn=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),tab=(a,b)=>()=>[rn(a,b),'×',rn(2,10)];
-const DIFF={3:[tab(2,5),()=>[rn(30,60),'−',rn(4,19)],tab(6,9),tab(3,9)],0:[tab(2,5),tab(2,5),tab(4,6)],1:[tab(6,7),tab(7,8),tab(6,9)]};
+const DIFF={3:[tab(2,5),()=>[rn(30,60),'−',rn(4,19)],tab(7,8),tab(3,9)],0:[tab(2,5),tab(4,6),tab(7,8)],1:[tab(6,7),tab(7,8),tab(8,9)],4:[tab(7,8),tab(6,9)],5:[tab(7,8),tab(3,9)]};
 function build(n){
-  const W=[184,204,167,152][n],g=Array.from({length:14},()=>Array(W).fill(' ')),E=[],box={},talk=[],quiz=[],mob=[];
+  const W=[184,204,167,152,170,170][n],g=Array.from({length:14},()=>Array(W).fill(' ')),E=[],box={},talk=[],quiz=[],mob=[],cose=[];
   const top=x=>{for(let y=1;y<14;y++)if('#SP'.includes(g[y][x])&&g[y][x]!=' ')return y;return 12};
   const G=(a,b,t=12)=>{for(let x=a;x<b;x++)for(let y=t;y<14;y++)g[y][x]='#'};
   const q=(x,y,it='biglia')=>{g[y][x]='?';box[x+','+y]=it},B=(a,b,y)=>{for(let x=a;x<b;x++)if(g[y][x]==' ')g[y][x]='B'};
@@ -286,7 +331,27 @@ function build(n){
     const v=o=='×'?p*r:p-r,near=(o=='×'?[v+p,v-p,v+r,v-r,v+1,v-1]:[v+10,v-10,v+1,v-1,v+2]).filter(w=>w>0&&w!=v),set=new Set([v]); // risposte sbagliate ma verosimili
     while(set.size<3)set.add(near[rn(0,near.length-1)]);
     const A=[...set].sort((a,b)=>a-b),y=top(x)-4,z={x,y,t,v,A,gift,done:false};A.forEach((_,i)=>{g[y][x+i*3]='A';box[(x+i*3)+','+y]={z,i}});quiz.push(z)};
+  // cose da prendere tutte prima di poter finire il livello: bocconi della cena o scuse per non dormire
+  const cosa=(x,y,s)=>{const e={t:'cosa',i:cose.length,x:x*T,y:y*T,w:20,h:18,s};cose.push(e);E.push(e)};
   let goal=0,arena=0;
+  if(n==4){
+    G(0,30);G(34,56);G(64,90);G(94,118);G(124,W);
+    say(3,'Mamma: «Sirio, è pronto! A tavola!»');say(24,'Sirio: «Ma io non ho fame!»');say(43,'Papà: «Mangia, che si raffredda!»');say(68,'Nonna: «Sei sciupato, prendine ancora!»');say(103,'Mamma: «Non si gioca con il cibo!»');say(130,'Papà: «Se finisci tutto c\'è il gelato»');
+    tav(8);cosa(9.4,8,'Sirio: «Bleah, i piselli!»');tav(14);M(19,23,7);cosa(20.4,5,'Sirio: «Ancora minestra?»');q(25,8,'merenda');e('compito',19,23);e('zaino',27);C(30,8,4);
+    ex(36,'potenza');e('compito',43);pipe(46,2,1);M(50,54,8);cosa(51.4,6,'Sirio: «Quel pesce mi guarda!»');e('compito',52,54);lift(58.5,10,36,0);cosa(59.4,6,'Sirio: «Gli spinaci no!»');
+    ck(66);tav(70);C(70,8,4);e('zaino',77);e('compito',80);e('libro',75);B(81,86,8);q(83,8,'potenza');C(81,7,5);C(90,8,4);
+    ex(97,'biglia');e('compito',105);pipe(108,2,2);tav(112);M(115,118,7);cosa(116,5,'Sirio: «Mmh, però le polpette sono buone!»');M(120,122,10);C(120,8,2);
+    ck(126);q(130,8,'vita');e('compito',133,135);e('libro',137);st(140,[1,2,3,2,1]);e('zaino',148);C(147,9,5);goal=156;
+  }
+  if(n==5){
+    G(0,26);G(30,50);G(58,80);G(84,104);G(112,W);
+    say(3,'Mamma: «Sirio, a letto!»');say(20,'Sirio: «Ma io non ho sonno!»');say(38,'Papà: «Guarda che è tardissimo!»');say(62,'Mamma: «Conto fino a tre!»');say(92,'Mamma: «Uno… due… due e mezzo…»');say(118,'Papà: «Domani c\'è scuola!»');
+    sofa('letto',7);cosa(9,6,'Sirio: «Ho sete! Un bicchiere d\'acqua!»');q(15,8,'merenda');e('compito',17,22);C(26,8,4);
+    ex(32,'potenza');e('zaino',42);M(43,47,8);cosa(44.4,6,'Sirio: «Devo fare la pipì!»');e('compito',47);lift(52.5,10,36,0);C(53,7,3);
+    pipe(60,2,2);sofa('letto',64);C(65,6,3);q(66,3,'vita');M(72,76,8);cosa(73.4,6,'Sirio: «Ancora una storia!»');e('compito',72,75);e('libro',70);C(80,8,4);
+    ck(85);ex(88,'biglia');e('zaino',97);e('compito',99);M(106,108,10);M(109,111,8);cosa(109.4,6,'Sirio: «C\'è un mostro sotto il letto!»');
+    ck(114);q(118,8,'potenza');e('compito',120,122);e('libro',124);sofa('divano',126);C(127,6,3);M(132,135,9);M(136,140,6);cosa(137.4,4,'Sirio: «Mi manca il peluche!»');e('zaino',138);e('compito',142);C(143,9,5);goal=152;
+  }
   if(n==3){
     G(0,40);G(44,84);G(91,W);
     say(3,'Mamma: «Sirio, non esci finché non fai i compiti!»');say(36,'Sirio: «Il pavimento è lava!»');say(47,'Papà: «Non si salta sul divano!»');say(74,'Nonna: «Sirio, metti le ciabatte!»');say(108,'Mamma: «E la cameretta? L\'hai messa in ordine?»');
@@ -325,7 +390,7 @@ function build(n){
     ck(133);q(136,8,'potenza');q(138,8,'vita');M(147,151,9);M(158,162,9);arena=141;
     E.push({t:'preside',x:160*T,y:12*T-40,w:26,h:40,vx:0,vy:0,hp:6,k:0,inv:0});
   }
-  return {n,W,g,E,box,talk,mob,quiz:quiz.length?quiz:null,goal:goal*T,arena:arena*T,home:n==3};
+  return {n,W,g,E,box,talk,mob,quiz:quiz.length?quiz:null,goal:goal*T,arena:arena*T,home:n>=3,cose:cose.length?cose:null};
 }
 
 /* ---------- Audio ---------- */
@@ -338,7 +403,9 @@ const TUNE=[ // melodie originali, semitoni da La3; null = pausa
   {s:.135,m:[3,7,10,7,12,10,7,null,5,8,12,8,15,12,8,null,3,7,10,15,14,12,10,7,8,5,2,5,3,null,3,null],b:[-9,-4,-9,-2,-9,-4,-2,-9]},
   {s:.17,m:[0,null,7,null,3,2,0,null,-2,null,5,null,2,0,-2,null,-4,0,3,8,7,null,3,null,2,5,8,11,12,null,null,null],b:[-12,-12,-14,-14,-16,-16,-13,-13]},
   {s:.12,m:[0,0,null,1,0,null,-4,null,0,0,null,3,1,null,0,null,5,5,null,6,5,null,1,null,4,1,-2,1,0,null,-1,null],b:[-12,-12,-12,-11,-7,-7,-8,-13]},
-  {s:.15,m:[3,null,3,5,7,null,3,null,8,null,7,5,7,null,null,null,10,null,10,8,7,null,5,null,3,5,7,2,3,null,null,null],b:[-9,-9,-4,-9,-2,-4,-2,-9]}];
+  {s:.15,m:[3,null,3,5,7,null,3,null,8,null,7,5,7,null,null,null,10,null,10,8,7,null,5,null,3,5,7,2,3,null,null,null],b:[-9,-9,-4,-9,-2,-4,-2,-9]},
+  {s:.14,m:[0,4,7,4,9,null,7,null,5,9,12,9,7,null,4,null,2,5,9,5,7,null,11,null,12,null,7,4,0,null,null,null],b:[-12,-12,-7,-12,-10,-5,-12,-12]},
+  {s:.21,m:[12,null,7,null,4,null,7,null,9,null,5,null,7,null,null,null,5,null,9,null,7,null,4,null,2,null,-1,null,0,null,null,null],b:[-12,-12,-7,-12,-7,-12,-5,-12]}];
 function music(){if(!ac||state!='play'||mute){mTimer=0;return}const u=TUNE[lv.n],hz=k=>220*2**(k/12);if(!mTimer||mTimer<ac.currentTime)mTimer=ac.currentTime+.05;while(mTimer<ac.currentTime+.25){const i=mus++%32,at=mTimer-ac.currentTime;if(u.m[i]!=null)tone(hz(u.m[i]),u.s*1.1,'square',.018,at);if(i%4==0)tone(hz(u.b[i>>2]),u.s*2,'triangle',.07,at);if(i%4==2)tone(hz(u.b[i>>2]+7),u.s,'triangle',.04,at);mTimer+=u.s}}
 setInterval(music,90);
 
@@ -353,12 +420,13 @@ const bits=(x,y,q,n=8)=>{for(let i=0;i<n;i++)fx.push({q,x,y,vx:(Math.random()-.5
 function newPlayer(x,y,pw=0){return{x,y,w:12,h:pw?27:19,vx:0,vy:0,pw,dir:1,gr:false,inv:0,star:0,skate:false,coy:0,buf:0,on:null,an:0,thr:0,dead:0}}
 function load(n,keep){
   const at=keep&&ckpt;if(!keep)ckpt=null;const pw=!keep&&P&&!P.dead?P.pw:0;
-  const old=keep&&lv.quiz;lv=build(ORDER[n]);lv.k=n;
+  const old=keep&&lv.quiz,oc=keep&&lv.cose;lv=build(ORDER[n]);lv.k=n;
   old?.forEach((z,i)=>{if(z.done)solve(lv.quiz[i])}); // gli esercizi già fatti restano fatti
+  oc?.forEach((z,i)=>{if(z.done)lv.cose[i].done=lv.cose[i].dead=1});lv.E=lv.E.filter(e=>!e.dead);
   P=newPlayer(at?at.x:40,(at?at.y:12*T)-40,pw);if(at){lv.E.forEach(e=>{if(e.t=='band'&&e.x<=at.x)e.up=1});lv.talk=lv.talk.filter(t=>t.x>at.x)}
   fx=[];cam=Math.max(0,P.x-140);time=300;tick=0;done=0;combo=0;mus=0;state='play';say(NAMES[lv.n]);
 }
-const todo=()=>lv.quiz?lv.quiz.filter(z=>!z.done).length:0;
+const left=()=>lv.quiz?lv.quiz.filter(z=>!z.done).length:0,todo=()=>lv.cose?lv.cose.filter(z=>!z.done).length:left();
 function solve(z){z.done=true;z.A.forEach((_,i)=>lv.g[z.y][z.x+i*3]='U')}
 function say(s,k=170){s=s.replace('Sirio',HERO[hero].name);said=s;sayT=k;$('voce').textContent=s;$('voce').hidden=!s}
 const solid=(x,y)=>{if(x<0||x>=lv.W)return true;if(y<0||y>13)return false;const q=lv.g[y][x];return q!=' '&&q!='o'&&!'-=~'.includes(q)};
@@ -382,15 +450,15 @@ function bump([x,y]){
     if(it=='biglia'){coin(X+8,Y);fx.push({im:S.biglia[0],x:X+8,y:Y-4,vx:0,vy:-4,k:0})}
     else{let t=it=='potenza'?(P.pw?'gavettone':'merenda'):it;lv.E.push({t,item:1,x:X+1,y:Y,w:t=='skate'?24:14,h:t=='skate'?9:14,vx:0,vy:0,rise:16});tone(300,.3,'square',.04,0,700)}}
   else if(q=='A'){const{z,i}=lv.box[x+','+y];
-    if(z.A[i]==z.v){solve(z);z.t=z.t.replace('?',z.v);SFX.vita();pts(500,X,Y-20,'Giusto!');bits(X+8,Y,'#ffd23f',12);const m=todo();if(!lv.home){say(m?'Maestra: «Esatto! Ecco un premio.»':'Maestra: «Le sai tutte! Sei un campione!»');gift(z.gift,x,y)}
+    if(z.A[i]==z.v){solve(z);z.t=z.t.replace('?',z.v);SFX.vita();pts(500,X,Y-20,'Giusto!');bits(X+8,Y,'#ffd23f',12);const m=left();if(lv.n!=3){say(m?'Maestra: «Esatto! Ecco un premio.»':'Maestra: «Le sai tutte! Sei un campione!»');gift(z.gift,x,y)}
       else say(m?`Mamma: «Bravo, Sirio!» Compiti da fare: ${m}`:'Compiti finiti! La porta è aperta')}
-    else{lv.g[y][x]='U';SFX.giu();px('Sbagliato!',X,Y-20);say('Risposta sbagliata: arriva un altro compito!');lv.E.push({t:'compito',x:Math.min(P.x+80,lv.goal-40),y:20,w:14,h:16,vx:-.5,vy:0})}}
+    else{lv.g[y][x]='U';SFX.giu();px('Sbagliato!',X,Y-20);say('Risposta sbagliata: arriva '+({4:'un broccolo!',5:'una pecorella!'}[lv.n]||'un altro compito!'));lv.E.push({t:'compito',x:Math.min(P.x+80,lv.goal-40),y:20,w:14,h:16,vx:-.5,vy:0})}}
   else if(q=='B'){if(P.pw){lv.g[y][x]=' ';bits(X+8,Y+8,TH[lv.n].brick,10);SFX.rompi();score+=20}}else return;
   fx.push({bump:1,x:X,y:Y,k:0});
   if(lv.g[y-1]?.[x]=='o'){lv.g[y-1][x]=' ';coin(X,Y-16)}
   for(const e of lv.E)if(!e.item&&e.y+e.h>Y-3&&e.y+e.h<=Y+2&&e.x<X+16&&e.x+e.w>X&&'compito zaino guscio'.includes(e.t))kill(e);
 }
-function kill(e,n=200){if(e.dead)return;e.dead=1;SFX.calcio();fx.push({im:S[{compito:'compito0',zaino:'guscio',guscio:'guscio',matita:'matita',libro:'libro0'}[e.t]],x:e.x+e.w/2,y:e.y+e.h/2,vx:1.2,vy:-4,flip:1,k:0});pts(n,e.x,e.y-8)}
+function kill(e,n=200){if(e.dead)return;e.dead=1;SFX.calcio();fx.push({im:S[{compito:sk('compito')+0,zaino:sk('guscio'),guscio:sk('guscio'),matita:sk('matita'),libro:sk('libro')+0}[e.t]],x:e.x+e.w/2,y:e.y+e.h/2,vx:1.2,vy:-4,flip:1,k:0});pts(n,e.x,e.y-8)}
 function hurt(){
   if(P.inv||P.star||P.dead||done)return;
   if(P.skate){P.skate=false;P.inv=110;SFX.giu();bits(P.x+6,P.y+P.h,'#e0457b');return}
@@ -415,7 +483,7 @@ function step(){
   if(shake)shake--;if(sayT&&!--sayT)$('voce').hidden=true;
   const jp=K.jp,bp=K.bp;K.jp=K.bp=0;
   if(P.dead){P.dead++;if(P.dead>22){P.vy+=.25;P.y+=P.vy}if(P.dead>130){lives--;if(lives<=0)gameOver();else load(lv.k,true)}return}
-  if(!done&&tick%60==0&&--time<=0){time=0;say(lv.home?'Tempo scaduto: tutti a letto!':'Tempo scaduto: è ora dei compiti!');die();return}
+  if(!done&&tick%60==0&&--time<=0){time=0;say(lv.home?['Tempo scaduto: tutti a letto!','Tempo scaduto: la cena è fredda!','Troppo tardi: Sirio dorme in piedi!'][lv.n-3]:'Tempo scaduto: è ora dei compiti!');die();return}
   for(const t of lv.talk)if(!t.d&&P.x>t.x){t.d=1;if(tick>100||t.x>60)say(t.s)}
   if(lv.talk[0]&&!lv.talk[0].x0&&tick==175&&P.x<400&&lv.talk[0].d){say(lv.talk[0].s);lv.talk[0].x0=1}
   // piattaforme mobili
@@ -442,8 +510,8 @@ function step(){
   if(lv.arena&&!lv.lock&&P.x>lv.arena+24)lv.lock=1;
   let tc=P.x-150+P.dir*18;if(lv.lock){tc=lv.arena;if(P.x<lv.arena+2){P.x=lv.arena+2;P.vx=0}}
   cam+=(Math.max(0,Math.min(lv.W*T-VW,tc))-cam)*.12;
-  if(lv.goal&&!done&&P.x+P.w>lv.goal&&lv.home&&todo()){P.x=lv.goal-P.w;P.vx=0;if(!sayT)say(`Mamma: «Prima finisci i compiti! Ne mancano ${todo()}.»`)}
-  else if(lv.home&&!done&&P.x+P.w>lv.goal){done=1;pts(1000,P.x,P.y-10);SFX.vinci();P.vx=0;P.star=P.inv=0;say('Mamma: «Bravo, Sirio! Adesso puoi uscire.»')}
+  if(lv.goal&&!done&&P.x+P.w>lv.goal&&lv.home&&todo()){P.x=lv.goal-P.w;P.vx=0;if(!sayT)say([`Mamma: «Prima finisci i compiti! Ne mancano ${todo()}.»`,`Mamma: «Prima mangia tutto!» Bocconi da trovare: ${todo()}`,`Sirio: «A letto? Mai!» Scuse da trovare: ${todo()}`][lv.n-3])}
+  else if(lv.home&&!done&&P.x+P.w>lv.goal){done=1;pts(1000,P.x,P.y-10);SFX.vinci();P.vx=0;P.star=P.inv=0;say(['Mamma: «Bravo, Sirio! Adesso puoi uscire.»','Mamma: «Tutto finito? Ecco il gelato!»','Mamma: «Buonanotte, Sirio.»'][lv.n-3])}
   else if(lv.goal&&!done&&P.x+P.w>lv.goal){done=1;const h=Math.max(0,Math.round((12*T-P.y-P.h)/16));pts(500+h*500,P.x,P.y-10,h>4?'Che marachella! '+(500+h*500):0);SFX.campana();P.vx=0;P.star=P.inv=0;say('DRIIIN! Ricreazione!')}
   if(done&&++done==190){score+=time*10;finish()}
   // nemici, oggetti e proiettili
@@ -458,6 +526,7 @@ function step(){
       e.vy=Math.min(5,e.vy+.3);const v=e.vx;move(e);if(e.wall)e.vx=-v;if(e.t=='stella'&&e.gr)e.vy=-4.5;
       if(hit(e,P)&&!done)take(e);continue}
     if(e.t=='band'){if(!e.up&&P.x>e.x){e.up=1;ckpt={x:e.x,y:e.y+28};pts(200,e.x,e.y,'Salvato!');SFX.su()}continue}
+    if(e.t=='cosa'){if(hit(e,P)){e.dead=e.done=1;pts(500,e.x,e.y-6);SFX.su();const m=todo();say(e.s+(m?'':lv.n==4?' Piatto pulito!':' Scuse finite, che sonno…'),200)}continue}
     if(e.t=='scatola'){e.vy+=.2;move(e);if(e.gr&&hit(e,P)&&!done){done=100;P.vx=0;SFX.vinci();say('I giochi sono salvi!')}continue}
     if(e.t=='palla'){
       e.vy+=.3;move(e);if(e.gr)e.vy=-3.2;if(e.wall||++e.k>110||e.head){e.dead=1;bits(e.x+4,e.y+4,'#8fd4ff',6);continue}
@@ -526,12 +595,12 @@ function draw(){
   backdrop(n,X);c.translate(-X,sy);
   // inchiostro nei vuoti del terzo livello
   if(n==2){c.fillStyle='#2b1d9c';c.fillRect(X,206,VW,20);c.fillStyle='#6a58e8';for(let x=Math.floor(X/16)*16;x<X+VW+16;x+=16)c.fillRect(x+Math.sin(tick*.05+x)*3,206,10,2)}
-  if(n==3){c.fillStyle='#e8481f';c.fillRect(X,204,VW,22);for(let x=Math.floor(X/16)*16;x<X+VW+16;x+=16){c.fillStyle='#ffb02e';c.fillRect(x+Math.sin(tick*.05+x)*3,204,11,3);c.fillRect(x+5,213+Math.sin(tick*.08+x)*2,3,3)}}
+  if(n>=3){const[q,u]=[['#e8481f','#ffb02e'],['#f08a24','#5fb83f'],['#5a6ad0','#b9c4ff']][n-3];c.fillStyle=q;c.fillRect(X,204,VW,22);c.fillStyle=u;for(let x=Math.floor(X/16)*16;x<X+VW+16;x+=16){c.fillRect(x+Math.sin(tick*.05+x)*3,204,11,3);c.fillRect(x+5,213+Math.sin(tick*.08+x)*2,3,3)}} // lava, minestrone, nuvole
   for(const[im,x,y]of lv.mob)blit(S[im],x,y);
-  if(lv.quiz)house();
-  for(const e of lv.E)if(e.t=='matita'&&e.y<e.base)blit(S.matita,e.x+e.w/2,e.y+32);
+  house();
+  for(const e of lv.E)if(e.t=='matita'&&e.y<e.base)blit(S[sk('matita')],e.x+e.w/2,e.y+32);
   for(const e of lv.E)if(e.item&&e.rise)item(e);
-  if(lv.home)blit(S.gatto,lv.goal+90,192,1);
+  if(lv.home)blit(S.gatto,lv.goal+(n==5?128:90),192,1);
   else if(lv.goal){const g=lv.goal+6;c.fillStyle=INK;c.fillRect(g-3,46,7,146);c.fillStyle='#e23a2e';c.fillRect(g-2,47,5,145);c.fillStyle='#ff8a7a';c.fillRect(g-2,47,1.5,145);c.save();c.translate(g+.5,44);if(done&&done<80)c.rotate(Math.sin(done*.6)*.4);blit(S.camp,0,18,0,.75);c.restore();blit(S.gatto,lv.goal+90,192,1)}
   const bp=new Map(fx.filter(f=>f.bump).map(f=>[f.x+','+f.y,-Math.sin(f.k/10*Math.PI)*6]));
   for(let x=Math.max(0,X/T|0);x<=Math.min(lv.W-1,(X+VW)/T|0);x++)for(let y=0;y<14;y++){
@@ -545,27 +614,34 @@ function draw(){
   for(const e of lv.E){const m=e.x+e.w/2,f=e.y+e.h+1,an=(tick>>3)%2;
     if(e.item){if(!e.rise)item(e)}
     else if(e.t=='lift')c.drawImage(S.lift,e.x,e.y,48,9);
-    else if(e.t=='compito'||e.t=='zaino')blit(S[e.t+an],m,f,e.vx<0);
-    else if(e.t=='flat')blit(S.compitoX,m,f);
-    else if(e.t=='guscio')blit(S.guscio,m+(e.k>280&&!e.vx?Math.sin(tick)*1.2:0),f);
-    else if(e.t=='libro')blit(S['libro'+an],m,f+2,e.vx<0);
-    else if(e.t=='voto'||e.t=='nota')blit(S[e.t],m,f+1);
+    else if(e.t=='compito'||e.t=='zaino')blit(S[sk(e.t)+an],m,f,e.vx<0);
+    else if(e.t=='flat')blit(S[sk('compito')+'X'],m,f);
+    else if(e.t=='guscio')blit(S[sk('guscio')],m+(e.k>280&&!e.vx?Math.sin(tick)*1.2:0),f);
+    else if(e.t=='libro')blit(S[sk('libro')+an],m,f+2,e.vx<0);
+    else if(e.t=='voto'||e.t=='nota')blit(S[sk(e.t)],m,f+1);
+    else if(e.t=='cosa'){const y=f+Math.sin(tick*.07+e.i)*2;c.fillStyle='#ffe14d';for(let i=0;i<4;i++){const a=tick*.04+i*1.571;c.fillRect(m+Math.cos(a)*17-1,y-9+Math.sin(a)*13-1,2.5,2.5)}blit(S['c'+n+e.i],m,y)}
     else if(e.t=='palla')blit(S.palla,m,f);
     else if(e.t=='band')blit(S.band[e.up?1:0],m,f);
     else if(e.t=='scatola')blit(S.scatola,m,f);
     else if(e.t=='preside'&&!(e.inv&&tick%6<3))blit(e.thr||!e.gr&&lv.lock?S.presideM:S['preside'+(e.vx?(tick>>3)%2:0)],m,f,e.dir!=1);
   }
-  if(!(P.inv&&tick%6<3)){if(P.star&&(P.star>110||tick%10<5)){c.fillStyle=['#ffe14d','#ff8fb0','#8fe8ff','#b8f58a'][(tick>>2)%4];for(let i=0;i<5;i++){const a=tick*.1+i*1.257;c.fillRect(P.x+6+Math.cos(a)*15-1.5,P.y+P.h/2+Math.sin(a)*18-1.5,3.5,3.5)}}
+  const nanna=n==5&&done>55;
+  if(nanna){c.save();c.translate(lv.goal+29,169);c.rotate(-Math.PI/2);blit(S[hero+(P.pw?1:0)+(P.pw==2?1:0)+'stand'],0,12,1);c.restore();for(let i=0;i<3;i++){const k=(done*.6+i*22)%66;label('Z',lv.goal+30+i*7+Math.sin(k*.1)*4,150-k,10+i*3)}}
+  else if(!(P.inv&&tick%6<3)){if(P.star&&(P.star>110||tick%10<5)){c.fillStyle=['#ffe14d','#ff8fb0','#8fe8ff','#b8f58a'][(tick>>2)%4];for(let i=0;i<5;i++){const a=tick*.1+i*1.257;c.fillRect(P.x+6+Math.cos(a)*15-1.5,P.y+P.h/2+Math.sin(a)*18-1.5,3.5,3.5)}}
     drawKid(hero,P,P.x+6,P.y+P.h)}
+  if(n==5){const x=P.x+6,y=P.y+8;buio??=makeBuio();c.drawImage(buio,x-VW,y-VH,VW*2,VH*2)} // buio: Sirio ha la torcia
   for(const f of fx){if(f.s)label(f.s,Math.max(X+50,Math.min(X+VW-50,f.x+7)),f.y);else if(f.im)blit(f.im,f.x,f.y+(f.flip?-f.im.height/4:0),0,.5,f.flip);else if(f.q){c.fillStyle=f.q;c.fillRect(f.x,f.y,3,3)}}
   c.setTransform(2,0,0,2,0,0);
   const b=lv.lock&&lv.E.find(e=>e.t=='preside');if(b){label('Preside Brontolone',VW/2,206,12);c.fillStyle=INK;c.fillRect(VW/2-62,209,124,10);for(let i=0;i<6;i++){c.fillStyle=i<b.hp?'#e23a2e':'#6a6390';c.fillRect(VW/2-60+i*20,211,18,6)}}
 }
+let buio=null;
+function makeBuio(){const k=mk(800,448),g=k.getContext('2d'),l=g.createRadialGradient(400,224,55,400,224,190);l.addColorStop(0,'#0a063000');l.addColorStop(1,'#0a0630a6');g.fillStyle=l;g.fillRect(0,0,800,448);return k}
 function house(){ // lavagne degli esercizi e porta di casa
-  for(const z of lv.quiz){const x=z.x*T+56;const y=z.y*T-22;blit(S.lavagna,x,y);c.font=`400 ${z.t.length>9?17:21}px "Jersey 10",monospace`;c.textAlign='center';c.fillStyle=z.done?'#ffe14d':'#ffffff';c.fillText(z.t,x,y-13,61)}
-  if(!lv.home)return;const g=lv.goal,o=!todo();c.fillStyle='#ef9a5a';c.fillRect(g+2,0,34,132);c.fillStyle=INK;c.fillRect(g+1,0,1.5,132);c.fillRect(g+35,0,1.5,132);c.fillRect(g-2,130,42,62);
-  c.fillStyle='#ffffff';c.fillRect(g,132,38,60);c.fillStyle=o?'#8fdcee':'#2f7f5f';c.fillRect(g+4,136,30,56);
-  if(o){c.fillStyle='#58b947';c.fillRect(g+4,176,30,16);c.fillStyle='#ffe26b';c.fillRect(g+22,142,8,8)}
+  for(const z of lv.quiz||[]){const x=z.x*T+56;const y=z.y*T-22;blit(S.lavagna,x,y);c.font=`400 ${z.t.length>9?17:21}px "Jersey 10",monospace`;c.textAlign='center';c.fillStyle=z.done?'#ffe14d':'#ffffff';c.fillText(z.t,x,y-13,61)}
+  if(!lv.home)return;if(lv.n==5)return blit(S.letto,lv.goal+56,193,0,.75);const g=lv.goal,o=!todo();c.fillStyle='#ef9a5a';c.fillRect(g+2,0,34,132);c.fillStyle=INK;c.fillRect(g+1,0,1.5,132);c.fillRect(g+35,0,1.5,132);c.fillRect(g-2,130,42,62);
+  c.fillStyle='#ffffff';c.fillRect(g,132,38,60);c.fillStyle=o?lv.n==4?'#ffdf8a':'#8fdcee':'#2f7f5f';c.fillRect(g+4,136,30,56);
+  if(o&&lv.n==4)blit(S.gelato,g+19,186,0,.45); // in cucina, dietro la porta, il gelato
+  else if(o){c.fillStyle='#58b947';c.fillRect(g+4,176,30,16);c.fillStyle='#ffe26b';c.fillRect(g+22,142,8,8)}
   else{c.fillStyle='#256650';c.fillRect(g+8,141,22,18);c.fillRect(g+8,165,22,20);c.fillStyle='#ffd23f';c.fillRect(g+7,161,5,4)}
   label(o?'Aperta':'Chiusa',g+19,126,10);
 }
@@ -581,15 +657,20 @@ function title(){
 }
 
 /* ---------- Schermate ---------- */
-function hud(){$('hS').textContent=score;$('hC').textContent=coins;$('hL').textContent=lives;$('hT').textContent=time;const h=lv?.quiz;$('hQ').hidden=!h;if(h)$('hQ').textContent=`${lv.home?'Compiti':'Tabelline'} ${h.length-todo()}/${h.length}`;$('hN').textContent=lv?.home?'Tempo':'Compiti tra'}
+function hud(){$('hS').textContent=score;$('hC').textContent=coins;$('hL').textContent=lives;$('hT').textContent=time;const h=lv.cose||lv.quiz;$('hQ').hidden=!h;if(h)$('hQ').textContent=`${{3:'Compiti',4:'Bocconi',5:'Scuse'}[lv.n]||'Tabelline'} ${h.length-todo()}/${h.length}`;$('hN').textContent=lv.home?'Tempo':'Compiti tra'}
 let onA=null;
 function show(im,t,p,a,fn){$('mI').replaceChildren(copy(im));$('mT').textContent=t;$('mP').textContent=p;$('mA').textContent=a;onA=fn;if(!$('msg').open)$('msg').showModal();$('mA').focus()}
 const copy=im=>{const k=mk(im.width,im.height);k.getContext('2d').drawImage(im,0,0);return k};
 function mode(m){state=m;const pl=m!='menu';document.body.className=(pl?'play':'menu')+(touch?' touch':'');$('hud').hidden=$('pad').hidden=$('k2').hidden=!pl;$('menu').hidden=pl;if(!pl){$('voce').hidden=true;menu()}K.l=K.r=K.j=K.b=K.jp=K.bp=0}
 function start(n){audio();score=coins=0;lives=5;P=null;load(n);mode('play');hud()}
 function finish(){save.best=Math.max(save.best,score);state='wait';
-  if(lv.k<3){save.max=Math.max(save.max,lv.k+1);store();show(S.gatto,lv.k?'Livello finito!':'Compiti finiti!',['Kirikù: «Miao! Compiti fatti, ma il Preside si è preso tutti i giochi. Corri in giardino!»','Kirikù fa le fusa: «Miao! Il Preside è scappato sui tetti. Occhio ai libri che lanciano i 4!»','Kirikù: «Miao! I giochi sono nel suo ufficio. Saltagli in testa tre volte, oppure bersaglialo di gavettoni.»'][lv.k]+` Punti: ${score}.`,'Avanti',()=>{const n=lv.k+1;load(n);mode('play')})}
-  else{store();show(S.scatola,'Hai vinto!',`${HERO[hero].name} si è ripreso tutti i giochi, e i compiti possono aspettare. Punti: ${score}. Record: ${save.best}.`,'Gioca ancora',()=>start(0))}}
+  if(lv.k<5){save.max=Math.max(save.max,lv.k+1);store();show([S.gatto,S.gatto,S.gatto,S.scatola,S.gelato][lv.k],['Compiti finiti!','Livello finito!','Livello finito!','Giochi salvati!','Cena finita!'][lv.k],[
+    'Kirikù: «Miao! Compiti fatti, ma il Preside si è preso tutti i giochi. Corri in giardino!»',
+    'Kirikù fa le fusa: «Miao! Il Preside è scappato sui tetti. Occhio ai libri che lanciano i 4!»',
+    'Kirikù: «Miao! I giochi sono nel suo ufficio. Saltagli in testa tre volte, oppure bersaglialo di gavettoni.»',
+    'Il Preside è sconfitto. Kirikù: «Miao! Adesso però a casa: è pronta la cena, e bisogna mangiare tutto.»',
+    'Il gelato se l\'è meritato. Kirikù: «Miao! Ora viene il difficile: è ora di andare a letto.»'][lv.k]+` Punti: ${score}.`,'Avanti',()=>{const n=lv.k+1;load(n);mode('play')})}
+  else{store();show(S.c54,'Buonanotte!',`Compiti fatti, giochi salvati, cena finita. ${HERO[hero].name} aveva ancora mille scuse, ma si è addormentato. Hai finito il gioco! Punti: ${score}. Record: ${save.best}.`,'Gioca ancora',()=>start(0))}}
 function gameOver(){save.best=Math.max(save.best,score);store();state='wait';const n=lv.k;show(S.compito0,'Ti tocca fare i compiti!',`Vite finite. Punti: ${score}. Record: ${save.best}.`,'Riprova il livello',()=>start(n))}
 function pause(){if(state!='play')return;state='wait';show(S[hero+'10stand'],'Pausa','Merenda veloce, poi si riparte.','Continua',()=>mode('play'))}
 $('mA').onclick=()=>$('msg').close(); // la chiusura esegue l'azione, anche se è il browser a chiudere
@@ -601,7 +682,7 @@ function menu(){
   $('bR').hidden=!save.max;$('bR').textContent='Riprendi dal livello '+(save.max+1);
 }
 function castList(){
-  const l=[[S.sirio10stand,'Sirio','Combinaguai velocissimo. Odia i compiti, ama giocare.'],[S.luca10stand,'Luca','L\'amico di Sirio: più lento, ma salta più in alto.'],[S.gatto,'Kirikù','Il gatto che ti aspetta a fine livello con un consiglio.'],[S.scatola,'La scatola dei giochi','È da salvare: l\'ha sequestrata il Preside.'],[S.skate,'Skateboard','Corri di più e travolgi i compiti.'],[S.compito0,'Compitino','Il quaderno che ti insegue. Saltagli in testa.'],[S.zaino0,'Zaino Pesante','Si chiude: poi calcialo contro gli altri.'],[S.matita,'Matitona','Spunta dai tubi. È appuntita, non saltarci sopra.'],[S.libro0,'Libro Volante','Lancia i 4 in pagella dall\'alto.'],[S.preside0,'Preside Brontolone','Il boss finale. Tira note sul registro.'],[S.lavagna,'Compiti','Dai una testata al numero giusto: a casa apri la porta, fuori vinci un premio.'],[S.biglia[0],'Biglie','Cento biglie valgono una vita.'],[S.merenda,'Merenda','Diventi grande e resisti a un colpo.'],[S.gavettone,'Gavettone','Lancia palloncini d\'acqua.'],[S.stella,'Stella Sirio','Inarrestabile per dieci secondi.'],[S.camp,'Campanella','Il traguardo. Più in alto la tocchi, più punti fai.']];
+  const l=[[S.sirio10stand,'Sirio','Combinaguai velocissimo. Odia i compiti, ama giocare.'],[S.luca10stand,'Luca','L\'amico di Sirio: più lento, ma salta più in alto.'],[S.gatto,'Kirikù','Il gatto che ti aspetta a fine livello con un consiglio.'],[S.scatola,'La scatola dei giochi','È da salvare: l\'ha sequestrata il Preside.'],[S.skate,'Skateboard','Corri di più e travolgi i compiti.'],[S.compito0,'Compitino','Il quaderno che ti insegue. Saltagli in testa.'],[S.zaino0,'Zaino Pesante','Si chiude: poi calcialo contro gli altri.'],[S.matita,'Matitona','Spunta dai tubi. È appuntita, non saltarci sopra.'],[S.libro0,'Libro Volante','Lancia i 4 in pagella dall\'alto.'],[S.preside0,'Preside Brontolone','Il boss dell\'ufficio. Tira note sul registro.'],[S.broccolo0,'Broccolino','A cena ti insegue lui. Saltagli in testa.'],[S.polpo0,'Polpettone','Diventa una polpetta da calciare.'],[S.forchetta0,'Forchetta Volante','Lancia piselli dall\'alto.'],[S.pecora0,'Pecorella','Vuole farti addormentare.'],[S.cuscino0,'Cuscinone','Si chiude, e poi è battaglia di cuscini.'],[S.sveglia0,'Sveglia Volante','Fa piovere Z di sonno.'],[S.c40,'Bocconi','A cena vanno mangiati tutti e cinque.'],[S.c50,'Scuse','Cinque scuse per non andare a letto.'],[S.lavagna,'Compiti','Dai una testata al numero giusto: a casa apri la porta, fuori vinci un premio.'],[S.biglia[0],'Biglie','Cento biglie valgono una vita.'],[S.merenda,'Merenda','Diventi grande e resisti a un colpo.'],[S.gavettone,'Gavettone','Lancia palloncini d\'acqua.'],[S.stella,'Stella Sirio','Inarrestabile per dieci secondi.'],[S.camp,'Campanella','Il traguardo. Più in alto la tocchi, più punti fai.']];
   $('cL').replaceChildren(...l.map(([im,n,d])=>{const li=document.createElement('li'),t=document.createElement('span'),b=document.createElement('b');b.textContent=n;t.append(b,d);li.append(copy(im),t);return li}));
 }
 $('bG').onclick=()=>start(0);$('bR').onclick=()=>start(save.max);
