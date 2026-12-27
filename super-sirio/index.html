@@ -552,7 +552,7 @@ function draw(){
   const b=lv.lock&&lv.E.find(e=>e.t=='preside');if(b){label('Preside Brontolone',VW/2,206,12);c.fillStyle=INK;c.fillRect(VW/2-62,209,124,10);for(let i=0;i<6;i++){c.fillStyle=i<b.hp?'#e23a2e':'#6a6390';c.fillRect(VW/2-60+i*20,211,18,6)}}
 }
 function house(){ // lavagne degli esercizi e porta di casa
-  for(const z of lv.quiz){const x=z.x*T+56;blit(S.lavagna,x,106);c.font=`400 ${z.t.length>10?18:21}px "Jersey 10",monospace`;c.textAlign='center';c.fillStyle=z.done?'#ffe14d':'#ffffff';c.fillText(z.t,x,93)}
+  for(const z of lv.quiz){const x=z.x*T+56;blit(S.lavagna,x,106);c.font=`400 ${z.t.length>9?17:21}px "Jersey 10",monospace`;c.textAlign='center';c.fillStyle=z.done?'#ffe14d':'#ffffff';c.fillText(z.t,x,93)}
   const g=lv.goal,o=!todo();c.fillStyle='#ef9a5a';c.fillRect(g+2,0,34,132);c.fillStyle=INK;c.fillRect(g+1,0,1.5,132);c.fillRect(g+35,0,1.5,132);c.fillRect(g-2,130,42,62);
   c.fillStyle='#ffffff';c.fillRect(g,132,38,60);c.fillStyle=o?'#8fdcee':'#2f7f5f';c.fillRect(g+4,136,30,56);
   if(o){c.fillStyle='#58b947';c.fillRect(g+4,176,30,16);c.fillStyle='#ffe26b';c.fillRect(g+22,142,8,8)}
