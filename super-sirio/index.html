@@ -123,8 +123,8 @@ function spr(w,h,draw,outline=true){
 }
 /* Aspetto dei due protagonisti: qui si cambiano capelli, vestiti e abilità */
 const HERO={
-  sirio:{name:'Sirio',bio:'Corre come una scheggia',skin:'#ffcfa3',sh:'#eda676',hair:'#6b3a1e',hl:'#965529',shirt:'#19b5a5',sd:'#0e8a80',pants:'#f07a1c',shoe:'#e23a2e',run:2.75,jump:5},
-  luca:{name:'Luca',bio:'Salta più in alto',skin:'#ffd9b5',sh:'#eeb184',hair:'#f2c14b',hl:'#ffe08a',shirt:'#8a4fd0',sd:'#6735a8',pants:'#2c62b8',shoe:'#ffffff',run:2.45,jump:5.4}
+  sirio:{name:'Sirio',bio:'Corre come una scheggia',skin:'#ffcfa3',sh:'#eda676',hair:'#b07a45',hl:'#d6a468',shirt:'#19b5a5',sd:'#0e8a80',pants:'#f07a1c',shoe:'#e23a2e',run:2.75,jump:5},
+  luca:{name:'Luca',bio:'Salta più in alto',skin:'#ffd9b5',sh:'#eeb184',hair:'#d9ae8c',hl:'#ffeedd',shirt:'#8a4fd0',sd:'#6735a8',pants:'#2c62b8',shoe:'#ffffff',run:2.45,jump:5.4}
 };
 function kid(id,big,pose,wet){
   const o=HERO[id],H=big?58:43,cx=20,ft=H-3,leg=big?13:7,tor=big?15:10,hip=ft-leg,s=hip-tor,hy=s-9;
@@ -145,8 +145,8 @@ function kid(id,big,pose,wet){
       p.p(o.hair,cx-13,hy+4,cx-14,hy-3,cx-17,hy-5,cx-11,hy-9,cx-12,hy-14,cx-5,hy-11,cx-1,hy-15,cx+3,hy-11,cx+10,hy-14,cx+9,hy-9,cx+14,hy-7,cx+11,hy-3,cx+7,hy-5,cx+4,hy-2,cx,hy-5,cx-4,hy-1,cx-7,hy+4);
       p.l(o.hl,2,cx-7,hy-7,cx-2,hy-9);p.l(o.hl,2,cx+2,hy-8,cx+6,hy-9);
       p.r('#d98a5c',cx+3,hy+5,2,1);p.r('#d98a5c',cx+10,hy+5,1,1);
-    }else{ // caschetto
-      p.e(o.hair,cx,hy-5,13,8);p.r(o.hair,cx-13,hy-5,7,12);p.p(o.hair,cx-8,hy-4,cx+13,hy-5,cx+12,hy-1,cx-4,hy+1);p.l(o.hl,3,cx-6,hy-9,cx+4,hy-10);
+    }else{ // testa rasata a zero: solo l'ombra dei capelli
+      p.p(o.hair,cx-10,hy+1,cx-10,hy-4,cx-6,hy-8,cx,hy-10,cx+6,hy-8,cx+9,hy-5,cx+3,hy-6,cx-3,hy-4,cx-6,hy+1);p.l(o.hl,2,cx+1,hy-7,cx+4,hy-7);
     }
     p.r('#ffffff',cx+2,hy,4,5);p.r('#ffffff',cx+8,hy,4,5);
     p.r(INK,cx+4,hy+1,2,4);p.r(INK,cx+10,hy+1,2,4);
@@ -528,7 +528,7 @@ const copy=im=>{const k=mk(im.width,im.height);k.getContext('2d').drawImage(im,0
 function mode(m){state=m;const pl=m!='menu';document.body.className=(pl?'play':'menu')+(touch?' touch':'');$('hud').hidden=$('pad').hidden=$('k2').hidden=!pl;$('menu').hidden=pl;if(!pl){$('voce').hidden=true;menu()}K.l=K.r=K.j=K.b=K.jp=K.bp=0}
 function start(n){audio();score=coins=0;lives=5;P=null;load(n);mode('play');hud()}
 function finish(){save.best=Math.max(save.best,score);state='wait';
-  if(lv.n<2){save.max=Math.max(save.max,lv.n+1);store();show(S.gatto,'Livello finito!',['Briciola fa le fusa: «Miao! Il Preside è scappato sui tetti. Occhio ai libri che lanciano i 4!»','Briciola: «Miao! I giochi sono nel suo ufficio. Saltagli in testa tre volte, oppure bersaglialo di gavettoni.»'][lv.n]+` Punti: ${score}.`,'Avanti',()=>{const n=lv.n+1;load(n);mode('play')})}
+  if(lv.n<2){save.max=Math.max(save.max,lv.n+1);store();show(S.gatto,'Livello finito!',['Kirikù fa le fusa: «Miao! Il Preside è scappato sui tetti. Occhio ai libri che lanciano i 4!»','Kirikù: «Miao! I giochi sono nel suo ufficio. Saltagli in testa tre volte, oppure bersaglialo di gavettoni.»'][lv.n]+` Punti: ${score}.`,'Avanti',()=>{const n=lv.n+1;load(n);mode('play')})}
   else{store();show(S.scatola,'Hai vinto!',`${HERO[hero].name} si è ripreso tutti i giochi, e i compiti possono aspettare. Punti: ${score}. Record: ${save.best}.`,'Gioca ancora',()=>start(0))}}
 function gameOver(){save.best=Math.max(save.best,score);store();state='wait';const n=lv.n;show(S.compito0,'Ti tocca fare i compiti!',`Vite finite. Punti: ${score}. Record: ${save.best}.`,'Riprova il livello',()=>start(n))}
 function pause(){if(state!='play')return;state='wait';show(S[hero+'10stand'],'Pausa','Merenda veloce, poi si riparte.','Continua',()=>mode('play'))}
@@ -541,7 +541,7 @@ function menu(){
   $('bR').hidden=!save.max;$('bR').textContent='Riprendi dal livello '+(save.max+1);
 }
 function castList(){
-  const l=[[S.sirio10stand,'Sirio','Combinaguai velocissimo. Odia i compiti, ama giocare.'],[S.luca10stand,'Luca','L\'amico di Sirio: più lento, ma salta più in alto.'],[S.gatto,'Briciola','La gatta che ti aspetta a fine livello con un consiglio.'],[S.scatola,'La scatola dei giochi','È da salvare: l\'ha sequestrata il Preside.'],[S.skate,'Skateboard','Corri di più e travolgi i compiti.'],[S.compito0,'Compitino','Il quaderno che ti insegue. Saltagli in testa.'],[S.zaino0,'Zaino Pesante','Si chiude: poi calcialo contro gli altri.'],[S.matita,'Matitona','Spunta dai tubi. È appuntita, non saltarci sopra.'],[S.libro0,'Libro Volante','Lancia i 4 in pagella dall\'alto.'],[S.preside0,'Preside Brontolone','Il boss finale. Tira note sul registro.'],[S.biglia[0],'Biglie','Cento biglie valgono una vita.'],[S.merenda,'Merenda','Diventi grande e resisti a un colpo.'],[S.gavettone,'Gavettone','Lancia palloncini d\'acqua.'],[S.stella,'Stella Sirio','Inarrestabile per dieci secondi.'],[S.camp,'Campanella','Il traguardo. Più in alto la tocchi, più punti fai.']];
+  const l=[[S.sirio10stand,'Sirio','Combinaguai velocissimo. Odia i compiti, ama giocare.'],[S.luca10stand,'Luca','L\'amico di Sirio: più lento, ma salta più in alto.'],[S.gatto,'Kirikù','Il gatto che ti aspetta a fine livello con un consiglio.'],[S.scatola,'La scatola dei giochi','È da salvare: l\'ha sequestrata il Preside.'],[S.skate,'Skateboard','Corri di più e travolgi i compiti.'],[S.compito0,'Compitino','Il quaderno che ti insegue. Saltagli in testa.'],[S.zaino0,'Zaino Pesante','Si chiude: poi calcialo contro gli altri.'],[S.matita,'Matitona','Spunta dai tubi. È appuntita, non saltarci sopra.'],[S.libro0,'Libro Volante','Lancia i 4 in pagella dall\'alto.'],[S.preside0,'Preside Brontolone','Il boss finale. Tira note sul registro.'],[S.biglia[0],'Biglie','Cento biglie valgono una vita.'],[S.merenda,'Merenda','Diventi grande e resisti a un colpo.'],[S.gavettone,'Gavettone','Lancia palloncini d\'acqua.'],[S.stella,'Stella Sirio','Inarrestabile per dieci secondi.'],[S.camp,'Campanella','Il traguardo. Più in alto la tocchi, più punti fai.']];
   $('cL').replaceChildren(...l.map(([im,n,d])=>{const li=document.createElement('li'),t=document.createElement('span'),b=document.createElement('b');b.textContent=n;t.append(b,d);li.append(copy(im),t);return li}));
 }
 $('bG').onclick=()=>start(0);$('bR').onclick=()=>start(save.max);
